@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TY.STYLE - متجر الأنمي وكأس العالم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-light: #ff6b7a;
+            --primary-dark: #c1121f;
+            --bg: #0a0a0a;
+            --card: #1a1a1a;
+            --text: #fff;
+            --text-muted: #888;
+            --border: #333;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --bronze: #cd7f32;
+            --silver: #c0c0c0;
+            --gold: #ffd700;
+            --vip: #9b59b6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Tajawal', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes glow { 0%,100% { box-shadow: 0 0 20px rgba(230,57,70,0.3); } 50% { box-shadow: 0 0 50px rgba(230,57,70,0.6); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes wiggle { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+        @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes ripple { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(4); opacity: 0; } }
+        @keyframes heartbeat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.3); } 28% { transform: scale(1); } 42% { transform: scale(1.3); } 70% { transform: scale(1); } }
+        @keyframes blink { 50% { border-color: transparent; } }
+        @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; } }
+        @keyframes neon { 0%,100% { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary); } 50% { text-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary), 0 0 60px var(--primary); } }
+        @keyframes swing { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(15deg); } 75% { transform: rotate(-15deg); } }
+        @keyframes elastic { 0% { transform: scale(0); } 50% { transform: scale(1.1); } 70% { transform: scale(0.95); } 100% { transform: scale(1); } }
+        @keyframes spotlight { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+        @keyframes flipIn { from { opacity: 0; transform: rotateY(-90deg); } to { opacity: 1; transform: rotateY(0); } }
+        @keyframes rubberBand { 0% { transform: scale(1); } 30% { transform: scale(1.25, 0.75); } 40% { transform: scale(0.75, 1.25); } 50% { transform: scale(1.15, 0.85); } 65% { transform: scale(0.95, 1.05); } 75% { transform: scale(1.05, 0.95); } 100% { transform: scale(1); } }
+        @keyframes jelly { 0%,100% { transform: scale(1, 1); } 25% { transform: scale(0.9, 1.1); } 50% { transform: scale(1.1, 0.9); } 75% { transform: scale(0.95, 1.05); } }
+        @keyframes tada { 0% { transform: scale(1); } 10%,20% { transform: scale(0.9) rotate(-3deg); } 30%,50%,70%,90% { transform: scale(1.1) rotate(3deg); } 40%,60%,80% { transform: scale(1.1) rotate(-3deg); } 100% { transform: scale(1) rotate(0); } }
+        @keyframes rollIn { from { opacity: 0; transform: translateX(-100%) rotate(-120deg); } to { opacity: 1; transform: translateX(0) rotate(0); } }
+        @keyframes lightSpeedIn { from { transform: translateX(100%) skewX(-30deg); opacity: 0; } 60% { transform: skewX(20deg); opacity: 1; } 80% { transform: skewX(-5deg); } 100% { transform: translateX(0) skewX(0); } }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes spinWheelAnim { 0% { transform: rotate(0deg); } 100% { transform: rotate(3600deg); } }
+
+        .animate-up { animation: fadeInUp 0.8s ease forwards; opacity: 0; }
+        .animate-down { animation: fadeInDown 0.8s ease forwards; opacity: 0; }
+        .animate-scale { animation: scaleIn 0.6s ease forwards; opacity: 0; }
+        .animate-pop { animation: popIn 0.5s ease forwards; }
+        .animate-elastic { animation: elastic 0.6s ease forwards; }
+        .animate-flip { animation: flipIn 0.6s ease forwards; opacity: 0; }
+        .animate-zoom { animation: zoomIn 0.5s ease forwards; opacity: 0; }
+        .animate-rubber { animation: rubberBand 0.8s ease forwards; }
+        .animate-jelly { animation: jelly 0.5s ease; }
+        .animate-tada { animation: tada 0.8s ease; }
+        .animate-roll { animation: rollIn 0.6s ease forwards; opacity: 0; }
+        .animate-light { animation: lightSpeedIn 0.6s ease forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s ease; }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: all 0.8s ease; }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+        .reveal-scale { opacity: 0; transform: scale(0.8); transition: all 0.8s ease; }
+        .reveal-scale.active { opacity: 1; transform: scale(1); }
+        .reveal-flip { opacity: 0; transform: rotateY(-30deg); transition: all 0.8s ease; }
+        .reveal-flip.active { opacity: 1; transform: rotateY(0); }
+
+        .header { position: fixed; top: 0; width: 100%; background: rgba(10,10,10,0.95); padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; border-bottom: 2px solid var(--primary); animation: fadeInDown 0.6s ease; backdrop-filter: blur(10px); }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo img { width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--primary); object-fit: cover; animation: pulse 2s infinite; transition: all 0.3s; }
+        .logo img:hover { animation: rotate 0.5s linear; }
+        .logo h1 { color: var(--primary); font-size: 1.5rem; animation: neon 2s ease-in-out infinite; }
+        .nav-icons { display: flex; gap: 15px; align-items: center; }
+        .nav-icon { color: var(--text); font-size: 1.3rem; cursor: pointer; position: relative; padding: 8px; transition: all 0.3s; border-radius: 50%; }
+        .nav-icon:hover { background: rgba(230,57,70,0.2); transform: scale(1.15); animation: swing 0.5s ease; }
+        .cart-count { position: absolute; top: -5px; right: -5px; background: var(--primary); color: var(--bg); width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; animation: bounce 1s infinite; }
+        .cart-count.pulse { animation: heartbeat 0.5s ease; }
+
+        .marquee-container { background: var(--primary); color: var(--bg); padding: 10px 0; overflow: hidden; white-space: nowrap; position: relative; margin-top: 70px; }
+        .marquee-content { display: inline-block; animation: marquee 20s linear infinite; font-weight: 700; font-size: 1rem; }
+        .marquee-content span { margin: 0 30px; }
+        .marquee-container::before, .marquee-container::after { content: ''; position: absolute; top: 0; width: 50px; height: 100%; z-index: 2; }
+        .marquee-container::before { left: 0; background: linear-gradient(to right, var(--primary), transparent); }
+        .marquee-container::after { right: 0; background: linear-gradient(to left, var(--primary), transparent); }
+
+        .hero { text-align: center; padding: 60px 20px 60px; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(230,57,70,0.1) 0%, transparent 70%); animation: spotlight 4s ease-in-out infinite; pointer-events: none; }
+        .hero img { width: 200px; height: 200px; border-radius: 50%; border: 5px solid var(--primary); margin-bottom: 20px; object-fit: cover; animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite; transition: all 0.3s; }
+        .hero img:hover { transform: scale(1.1); animation: wiggle 0.5s ease; }
+        .hero h2 { font-size: 3rem; color: var(--primary); margin-bottom: 10px; animation: neon 3s ease-in-out infinite; }
+        .hero .typing { font-size: 1.2rem; color: var(--primary); margin-bottom: 20px; min-height: 30px; font-weight: 700; }
+        .hero .typing::after { content: '|'; animation: blink 1s infinite; }
+        .hero .price { display: inline-block; background: var(--primary); color: var(--bg); padding: 15px 40px; border-radius: 50px; font-size: 1.5rem; font-weight: 700; margin: 20px 0; animation: glow 2s ease-in-out infinite, bounce 1s ease-in-out infinite; position: relative; overflow: hidden; }
+        .hero .price::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: shimmer 2s infinite; }
+        .old-price { text-decoration: line-through; color: var(--text-muted); animation: fadeInUp 1s ease 0.5s forwards; opacity: 0; }
+        .btn { display: inline-block; padding: 15px 40px; background: var(--primary); color: var(--bg); text-decoration: none; border-radius: 50px; font-weight: 700; margin-top: 20px; cursor: pointer; border: none; font-size: 1rem; transition: all 0.3s; position: relative; overflow: hidden; }
+        .btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(230,57,70,0.4); }
+        .btn:active { transform: scale(0.95); }
+        .btn::after { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; background: rgba(255,255,255,0.3); border-radius: 50%; transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s; }
+        .btn:hover::after { width: 300px; height: 300px; }
+
+        .categories { padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+        .categories h2 { text-align: center; font-size: 2.5rem; color: var(--primary); margin-bottom: 30px; position: relative; }
+        .categories h2::after { content: ''; display: block; width: 80px; height: 4px; background: var(--primary); margin: 10px auto; border-radius: 2px; animation: scaleIn 0.6s ease; }
+        .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+        .cat-card { background: var(--card); padding: 25px; border-radius: 15px; text-align: center; cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid transparent; position: relative; overflow: hidden; }
+        .cat-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(230,57,70,0.1), transparent); transition: left 0.5s; }
+        .cat-card:hover::before { left: 100%; }
+        .cat-card:hover { transform: translateY(-10px) scale(1.05); border-color: var(--primary); box-shadow: 0 15px 30px rgba(230,57,70,0.2); }
+        .cat-card.active { border-color: var(--primary); background: rgba(230,57,70,0.1); animation: pulse 2s infinite; }
+        .cat-card i { font-size: 2rem; color: var(--primary); margin-bottom: 10px; transition: all 0.3s; }
+        .cat-card:hover i { transform: scale(1.2) rotate(10deg); }
+        .cat-card h3 { font-size: 1rem; transition: all 0.3s; }
+        .cat-card:hover h3 { color: var(--primary); }
+
+        .products { padding: 40px 20px; max-width: 1400px; margin: 0 auto; }
+        .products h2 { text-align: center; font-size: 2.5rem; color: var(--primary); margin-bottom: 40px; position: relative; }
+        .products h2::after { content: ''; display: block; width: 80px; height: 4px; background: var(--primary); margin: 10px auto; border-radius: 2px; }
+        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        .product-card { background: var(--card); border-radius: 15px; overflow: hidden; border: 1px solid var(--border); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
+        .product-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--primary); transform: scaleX(0); transition: transform 0.3s; }
+        .product-card:hover::before { transform: scaleX(1); }
+        .product-card:hover { transform: translateY(-15px) scale(1.02); box-shadow: 0 25px 50px rgba(230,57,70,0.25); border-color: var(--primary); }
+        .product-card .img-wrap { position: relative; cursor: pointer; overflow: hidden; }
+        .product-card .img-wrap img { width: 100%; height: 350px; object-fit: cover; display: block; transition: all 0.5s; }
+        .product-card:hover .img-wrap img { transform: scale(1.1) rotate(2deg); }
+        .product-card .img-wrap .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; opacity: 0; transition: all 0.4s; backdrop-filter: blur(2px); }
+        .product-card:hover .img-wrap .overlay { opacity: 1; }
+        .product-card .img-wrap .overlay span { color: var(--text); font-weight: 700; padding: 12px 25px; border: 2px solid var(--primary); border-radius: 30px; transition: all 0.3s; }
+        .product-card .img-wrap .overlay span:hover { background: var(--primary); transform: scale(1.1); }
+        .product-info { padding: 20px; }
+        .product-info h3 { font-size: 1.2rem; margin-bottom: 10px; transition: all 0.3s; }
+        .product-card:hover .product-info h3 { color: var(--primary); }
+        .product-info .price { color: var(--primary); font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; transition: all 0.3s; }
+        .product-card:hover .product-info .price { transform: scale(1.1); }
+        .product-colors { display: flex; gap: 8px; margin-bottom: 12px; }
+        .product-colors span { width: 25px; height: 25px; border-radius: 50%; border: 2px solid var(--border); transition: all 0.3s; cursor: pointer; }
+        .product-colors span:hover { transform: scale(1.3); border-color: var(--primary); box-shadow: 0 0 10px currentColor; }
+        .product-actions { display: flex; gap: 10px; }
+        .btn-add { flex: 1; padding: 12px; background: var(--primary); color: var(--bg); border: none; border-radius: 8px; cursor: pointer; font-weight: 700; transition: all 0.3s; position: relative; overflow: hidden; }
+        .btn-add:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(230,57,70,0.4); }
+        .btn-add:active { transform: scale(0.95); }
+        .btn-add .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.4); animation: ripple 0.6s linear; pointer-events: none; }
+        .btn-heart { width: 40px; height: 40px; border: 2px solid #ff4757; background: transparent; color: #ff4757; border-radius: 8px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+        .btn-heart:hover { transform: scale(1.1) rotate(15deg); }
+        .btn-heart.active { background: #ff4757; color: var(--bg); animation: heartbeat 0.5s ease; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+        .modal-box { background: var(--card); border-radius: 20px; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid var(--border); }
+        .modal-box .close-btn { position: absolute; top: 15px; right: 15px; width: 40px; height: 40px; background: var(--primary); color: var(--bg); border: none; border-radius: 50%; cursor: pointer; font-size: 1.2rem; z-index: 10; transition: all 0.3s; }
+        .modal-box .close-btn:hover { transform: rotate(90deg) scale(1.1); }
+        .modal-body { display: grid; grid-template-columns: 1fr 1fr; }
+        .modal-body img { width: 100%; height: 100%; object-fit: cover; min-height: 400px; transition: all 0.5s; }
+        .modal-body img:hover { transform: scale(1.05); }
+        .modal-details { padding: 30px; }
+        .modal-details h2 { color: var(--primary); margin-bottom: 15px; animation: fadeInUp 0.5s ease; }
+        .modal-details .price { font-size: 2rem; color: var(--primary); font-weight: 900; margin-bottom: 15px; animation: fadeInUp 0.5s ease 0.1s forwards; opacity: 0; }
+        .size-btns { display: flex; gap: 10px; margin-bottom: 15px; }
+        .size-btns button { padding: 10px 25px; border: 2px solid var(--border); background: transparent; color: var(--text); border-radius: 10px; cursor: pointer; font-weight: 700; transition: all 0.3s; }
+        .size-btns button:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .size-btns button.active { border-color: var(--primary); background: var(--primary); color: var(--bg); animation: pulse 1s infinite; }
+        .color-btns { display: flex; gap: 10px; margin-bottom: 20px; }
+        .color-btns button { width: 35px; height: 35px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: all 0.3s; position: relative; }
+        .color-btns button:hover { transform: scale(1.2); }
+        .color-btns button.active { border-color: var(--primary); animation: pulse 1s infinite; box-shadow: 0 0 15px currentColor; }
+        .color-btns button.active::after { content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+
+        .cart-sidebar { position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100%; background: var(--card); z-index: 1500; transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); padding: 20px; overflow-y: auto; border-left: 2px solid var(--primary); }
+        .cart-sidebar.active { right: 0; animation: slideInRight 0.4s ease; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+        .cart-header h2 { animation: fadeInDown 0.5s ease; }
+        .cart-item { display: flex; gap: 10px; margin-bottom: 15px; padding: 10px; background: var(--bg); border-radius: 10px; transition: all 0.3s; animation: slideInRight 0.4s ease; }
+        .cart-item:hover { transform: translateX(-5px); border-left: 3px solid var(--primary); }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; transition: all 0.3s; }
+        .cart-item:hover img { transform: scale(1.1); }
+        .cart-total { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 1.3rem; font-weight: 700; animation: fadeInUp 0.5s ease; }
+        .btn-checkout { width: 100%; padding: 15px; background: var(--primary); color: var(--bg); border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 20px; transition: all 0.3s; position: relative; overflow: hidden; }
+        .btn-checkout:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(230,57,70,0.4); }
+        .btn-checkout:active { transform: scale(0.98); }
+
+        .checkout-form { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2500; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(5px); }
+        .checkout-form.active { display: flex; animation: fadeIn 0.3s ease; }
+        .form-content { background: var(--card); padding: 30px; border-radius: 20px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid var(--border); }
+        .form-content h2 { color: var(--primary); margin-bottom: 20px; text-align: center; animation: fadeInDown 0.5s ease; }
+        .form-group { margin-bottom: 15px; animation: fadeInUp 0.5s ease; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 700; transition: all 0.3s; }
+        .form-group:focus-within label { color: var(--primary); transform: translateX(-5px); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-family: 'Tajawal', sans-serif; transition: all 0.3s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(230,57,70,0.2); transform: translateY(-2px); outline: none; }
+        .map-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: #4285f4; color: var(--text); border-radius: 8px; text-decoration: none; margin-bottom: 10px; font-size: 0.95rem; cursor: pointer; border: none; transition: all 0.3s; }
+        .map-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(66,133,244,0.4); }
+        .btn-submit { width: 100%; padding: 15px; background: var(--primary); color: var(--bg); border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(230,57,70,0.4); }
+        .btn-submit:active { transform: scale(0.98); }
+
+        .payment-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        .payment-method { padding: 15px; border: 2px solid var(--border); border-radius: 10px; text-align: center; cursor: pointer; transition: all 0.3s; background: var(--bg); }
+        .payment-method:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .payment-method.active { border-color: var(--primary); background: rgba(230,57,70,0.1); }
+        .payment-method i { font-size: 1.5rem; color: var(--primary); margin-bottom: 5px; display: block; }
+        .payment-method span { font-size: 0.9rem; font-weight: 700; }
+
+        .info-section { padding: 40px 20px; max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .info-card { background: var(--card); padding: 30px; border-radius: 15px; text-align: center; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid transparent; position: relative; overflow: hidden; }
+        .info-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--primary); transform: scaleX(0); transition: transform 0.3s; }
+        .info-card:hover::before { transform: scaleX(1); }
+        .info-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 15px 30px rgba(230,57,70,0.2); }
+        .info-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; transition: all 0.3s; display: inline-block; }
+        .info-card:hover i { transform: scale(1.2) rotate(10deg); animation: swing 0.5s ease; }
+        .info-card h3 { margin-bottom: 10px; transition: all 0.3s; }
+        .info-card:hover h3 { color: var(--primary); }
+        .info-card p { color: var(--text-muted); font-size: 0.9rem; transition: all 0.3s; }
+        .info-card:hover p { color: var(--text); }
+
+        .footer { background: var(--bg); padding: 40px 20px; text-align: center; border-top: 1px solid var(--border); position: relative; }
+        .footer::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 3px; background: var(--primary); }
+        .footer h3 { color: var(--primary); margin-bottom: 15px; animation: neon 3s ease-in-out infinite; }
+        .footer p { color: var(--text-muted); margin-bottom: 10px; transition: all 0.3s; }
+        .footer p:hover { color: var(--text); }
+        .social { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        .social a { color: var(--primary); font-size: 1.5rem; text-decoration: none; transition: all 0.3s; display: inline-block; }
+        .social a:hover { transform: translateY(-5px) scale(1.2); color: var(--primary-light); }
+
+        .admin-btn { position: fixed; bottom: 20px; left: 20px; width: 45px; height: 45px; background: var(--primary); color: var(--bg); border: none; border-radius: 50%; cursor: pointer; z-index: 1000; transition: all 0.3s; animation: pulse 2s infinite; }
+        .admin-btn:hover { transform: scale(1.1) rotate(90deg); }
+        .admin-panel { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 3000; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(10px); }
+        .admin-panel.active { display: flex; animation: fadeIn 0.3s ease; }
+        .admin-content { background: var(--card); padding: 30px; border-radius: 20px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 1px solid var(--border); }
+        .admin-content h2 { color: var(--primary); margin-bottom: 20px; animation: fadeInDown 0.5s ease; }
+        .admin-tabs { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; }
+        .admin-tab { padding: 10px 20px; background: var(--bg); border: none; color: var(--text); cursor: pointer; border-radius: 8px; white-space: nowrap; transition: all 0.3s; }
+        .admin-tab:hover { background: rgba(230,57,70,0.2); transform: translateY(-2px); }
+        .admin-tab.active { background: var(--primary); color: var(--bg); animation: pulse 2s infinite; }
+        .admin-section { display: none; animation: fadeInUp 0.5s ease; }
+        .admin-section.active { display: block; }
+        .admin-section input, .admin-section textarea, .admin-section select { width: 100%; padding: 12px; margin-bottom: 10px; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-family: 'Tajawal', sans-serif; transition: all 0.3s; }
+        .admin-section input:focus, .admin-section textarea:focus, .admin-section select:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(230,57,70,0.2); outline: none; }
+        .btn-save { padding: 12px 30px; background: var(--primary); color: var(--bg); border: none; border-radius: 8px; cursor: pointer; font-weight: 700; transition: all 0.3s; }
+        .btn-save:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(230,57,70,0.4); }
+
+        .theme-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .theme-option { padding: 20px; border-radius: 15px; cursor: pointer; transition: all 0.4s; border: 3px solid transparent; text-align: center; position: relative; overflow: hidden; }
+        .theme-option:hover { transform: scale(1.05); }
+        .theme-option.active { border-color: var(--primary); animation: pulse 2s infinite; }
+        .theme-option.purple { background: linear-gradient(135deg, #320C35, #1a0520); color: #F2EEBF; }
+        .theme-option.purple .theme-preview { background: #F2EEBF; color: #320C35; }
+        .theme-option.blue { background: linear-gradient(135deg, #191923, #0a0a12); color: #FBFEF9; }
+        .theme-option.blue .theme-preview { background: #0E79B2; color: #FBFEF9; }
+        .theme-preview { padding: 10px; border-radius: 8px; margin-top: 10px; font-weight: 700; transition: all 0.3s; }
+        .theme-option:hover .theme-preview { transform: scale(1.1); }
+        .theme-label { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+        .theme-colors { display: flex; gap: 5px; justify-content: center; margin-top: 8px; }
+        .theme-colors span { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; }
+        .stat-card { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; text-align: center; transition: all 0.4s; border: 1px solid transparent; }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 10px 20px rgba(230,57,70,0.2); }
+        .stat-card h3 { color: var(--primary); font-size: 2rem; margin-bottom: 5px; transition: all 0.3s; }
+        .stat-card:hover h3 { transform: scale(1.2); }
+        .stat-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+        .orders-list { display: grid; gap: 15px; }
+        .order-item { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; border-left: 4px solid var(--primary); transition: all 0.3s; animation: slideInRight 0.4s ease; }
+        .order-item:hover { transform: translateX(-5px); background: rgba(230,57,70,0.1); }
+        .order-item h4 { color: var(--primary); margin-bottom: 10px; }
+        .order-item p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.8; }
+        .order-total { color: var(--primary); font-weight: 700; margin-top: 10px; font-size: 1.1rem; }
+
+        .success { position: fixed; top: 100px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #22c55e; color: var(--bg); padding: 15px 30px; border-radius: 50px; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; z-index: 4000; font-weight: 700; box-shadow: 0 10px 30px rgba(34,197,94,0.4); }
+        .success.show { transform: translateX(-50%) translateY(0); opacity: 1; animation: bounce 0.5s ease; }
+        .success.error { background: #ef4444; box-shadow: 0 10px 30px rgba(239,68,68,0.4); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
+
+        ::selection { background: var(--primary); color: var(--bg); }
+
+        .hover-glow { transition: all 0.3s; }
+        .hover-glow:hover { box-shadow: 0 0 20px rgba(230,57,70,0.3); }
+
+        .stagger-item { opacity: 0; animation: fadeInUp 0.6s ease forwards; }
+        .stagger-item:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-item:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-item:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-item:nth-child(4) { animation-delay: 0.4s; }
+        .stagger-item:nth-child(5) { animation-delay: 0.5s; }
+        .stagger-item:nth-child(6) { animation-delay: 0.6s; }
+        .stagger-item:nth-child(7) { animation-delay: 0.7s; }
+        .stagger-item:nth-child(8) { animation-delay: 0.8s; }
+
+        .tilt-3d { transition: transform 0.3s ease; transform-style: preserve-3d; perspective: 1000px; }
+        .tilt-3d:hover { transform: rotateX(5deg) rotateY(5deg); }
+
+        .glitch { position: relative; }
+        .glitch::before, .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .glitch::before { left: 2px; text-shadow: -1px 0 #00ffff; clip: rect(24px, 550px, 90px, 0); animation: glitch-anim-2 3s infinite linear alternate-reverse; }
+        .glitch::after { left: -2px; text-shadow: -1px 0 #ff00ff; clip: rect(85px, 550px, 140px, 0); animation: glitch-anim 2.5s infinite linear alternate-reverse; }
+        @keyframes glitch-anim { 0% { clip: rect(14px, 9999px, 127px, 0); } 20% { clip: rect(80px, 9999px, 30px, 0); } 40% { clip: rect(30px, 9999px, 90px, 0); } 60% { clip: rect(100px, 9999px, 10px, 0); } 80% { clip: rect(50px, 9999px, 70px, 0); } 100% { clip: rect(120px, 9999px, 40px, 0); } }
+        @keyframes glitch-anim-2 { 0% { clip: rect(65px, 9999px, 100px, 0); } 20% { clip: rect(20px, 9999px, 60px, 0); } 40% { clip: rect(90px, 9999px, 10px, 0); } 60% { clip: rect(40px, 9999px, 80px, 0); } 80% { clip: rect(110px, 9999px, 30px, 0); } 100% { clip: rect(10px, 9999px, 120px, 0); } }
+
+        .theme-purple .hero h2, .theme-purple .logo h1, .theme-purple .footer h3 { color: #F2EEBF; text-shadow: 0 0 10px rgba(242,238,191,0.5); }
+        .theme-purple .btn, .theme-purple .btn-add, .theme-purple .btn-checkout, .theme-purple .btn-submit, .theme-purple .btn-save { background: #F2EEBF; color: #320C35; }
+        .theme-purple .price { background: #F2EEBF; color: #320C35; }
+        .theme-purple .nav-icon:hover { background: rgba(242,238,191,0.2); }
+        .theme-purple .cat-card.active { background: rgba(242,238,191,0.1); border-color: #F2EEBF; }
+        .theme-purple .product-card:hover { box-shadow: 0 25px 50px rgba(242,238,191,0.25); }
+        .theme-purple .cart-count { background: #F2EEBF; color: #320C35; }
+        .theme-purple .success { background: #F2EEBF; color: #320C35; }
+
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2rem; }
+            .products-grid { grid-template-columns: 1fr; }
+            .modal-body { grid-template-columns: 1fr; }
+            .cart-sidebar { max-width: 100%; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .theme-switcher { grid-template-columns: 1fr; }
+            .payment-methods { grid-template-columns: 1fr; }
+            .marquee-content { font-size: 0.85rem; }
+        }
+
+        /* ===== BUNDLE SPIN WHEEL ===== */
+        .bundle-section { padding: 40px 20px; max-width: 1400px; margin: 0 auto; position: relative; }
+        .bundle-header { text-align: center; margin-bottom: 30px; position: relative; }
+        .bundle-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: var(--bg); padding: 8px 25px; border-radius: 50px; font-weight: 900; font-size: 1.1rem; margin-bottom: 15px; animation: pulse 2s infinite; box-shadow: 0 0 30px rgba(230,57,70,0.5); }
+        .bundle-title { font-size: 2.5rem; color: var(--primary); margin-bottom: 10px; animation: neon 3s ease-in-out infinite; }
+        .bundle-subtitle { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+        .bundle-price-box { display: inline-flex; align-items: center; gap: 20px; background: var(--card); padding: 15px 40px; border-radius: 50px; border: 2px solid var(--primary); margin-bottom: 30px; animation: glow 2s ease-in-out infinite; }
+        .bundle-old-price { text-decoration: line-through; color: var(--text-muted); font-size: 1.3rem; }
+        .bundle-new-price { color: var(--primary); font-size: 2rem; font-weight: 900; }
+        .bundle-savings { background: var(--primary); color: var(--bg); padding: 5px 15px; border-radius: 20px; font-weight: 700; font-size: 0.9rem; }
+
+        .wheel-container { position: relative; width: 320px; height: 320px; margin: 0 auto 30px; }
+        .wheel { width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden; border: 8px solid var(--primary); box-shadow: 0 0 30px rgba(230,57,70,0.5); transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+        .wheel.spinning { animation: spinWheelAnim 4s cubic-bezier(0.17, 0.67, 0.12, 0.99) forwards; }
+        .wheel-segment { position: absolute; width: 50%; height: 50%; transform-origin: 100% 100%; left: 0; top: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .wheel-segment img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid rgba(255,255,255,0.5); position: absolute; right: 20px; bottom: 30px; }
+        .wheel-segment span { position: absolute; right: 15px; bottom: 10px; font-size: 0.65rem; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); white-space: nowrap; }
+        .wheel-pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 30px solid var(--primary); z-index: 10; filter: drop-shadow(0 0 10px var(--primary)); }
+        .wheel-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; color: var(--bg); font-size: 1.2rem; z-index: 10; box-shadow: 0 0 20px rgba(230,57,70,0.6); }
+        .spin-btn { display: inline-block; padding: 18px 60px; background: var(--primary); color: var(--bg); border: none; border-radius: 50px; font-size: 1.3rem; font-weight: 900; cursor: pointer; transition: all 0.3s; margin-top: 20px; font-family: 'Tajawal', sans-serif; position: relative; overflow: hidden; }
+        .spin-btn:hover:not(:disabled) { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(230,57,70,0.5); }
+        .spin-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .spin-btn.spinning { animation: pulse 0.5s infinite; }
+
+        .bundle-result { display: none; margin-top: 30px; animation: fadeInUp 0.6s ease; }
+        .bundle-result.active { display: block; }
+        .bundle-result-title { font-size: 1.5rem; color: var(--primary); margin-bottom: 20px; text-align: center; }
+        .bundle-result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+        .bundle-result-item { background: var(--card); border-radius: 12px; overflow: hidden; text-align: center; border: 2px solid var(--primary); animation: popIn 0.4s ease; }
+        .bundle-result-item img { width: 100%; height: 150px; object-fit: cover; }
+        .bundle-result-item .name { padding: 10px; font-weight: 700; font-size: 0.9rem; }
+        .bundle-result-item .color-tag { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+        .bundle-summary { background: var(--card); padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+        .bundle-summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 1.1rem; }
+        .bundle-summary-row.total { font-size: 1.4rem; font-weight: 900; color: var(--primary); border-top: 2px solid var(--border); padding-top: 15px; margin-top: 15px; }
+
+        /* Toast Notifications */
+        .toast-container { position: fixed; top: 100px; left: 20px; z-index: 5000; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: var(--card); border-right: 4px solid var(--primary); border-radius: 12px; padding: 15px 20px; min-width: 280px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); animation: toastSlide 0.4s ease; position: relative; overflow: hidden; }
+        .toast.hiding { animation: toastSlideOut 0.4s ease forwards; }
+        .toast.success { border-right-color: var(--success); }
+        .toast.error { border-right-color: #ef4444; }
+        .toast.warning { border-right-color: var(--warning); }
+        .toast.info { border-right-color: var(--info); }
+        .toast-icon { font-size: 1.3rem; }
+        .toast.success .toast-icon { color: var(--success); }
+        .toast.error .toast-icon { color: #ef4444; }
+        .toast.warning .toast-icon { color: var(--warning); }
+        .toast.info .toast-icon { color: var(--info); }
+        .toast-content { flex: 1; }
+        .toast-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 3px; }
+        .toast-message { font-size: 0.85rem; color: var(--text-muted); }
+        .toast-close { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; padding: 5px; transition: all 0.3s; }
+        .toast-close:hover { color: var(--primary); transform: rotate(90deg); }
+        .toast-progress { position: absolute; bottom: 0; left: 0; height: 3px; background: var(--primary); animation: progressBar 3s linear forwards; }
+        .toast.success .toast-progress { background: var(--success); }
+        .toast.error .toast-progress { background: #ef4444; }
+        @keyframes toastSlide { from { transform: translateX(-120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes toastSlideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-120%); opacity: 0; } }
+        @keyframes progressBar { from { width: 100%; } to { width: 0%; } }
+
+        /* Search */
+        .search-box { position: relative; }
+        .search-input { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 15px; border-radius: 25px; width: 40px; transition: all 0.4s ease; font-family: 'Tajawal', sans-serif; font-size: 0.9rem; cursor: pointer; }
+        .search-input:focus { width: 250px; outline: none; border-color: var(--primary); padding-right: 40px; }
+        .search-input.expanded { width: 250px; padding-right: 40px; }
+        .search-btn { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--primary); cursor: pointer; font-size: 1rem; }
+        .search-results { position: absolute; top: 100%; right: 0; left: 0; background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-top: 10px; max-height: 300px; overflow-y: auto; display: none; z-index: 1001; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .search-results.active { display: block; animation: fadeInDown 0.3s ease; }
+        .search-result-item { padding: 12px 15px; border-bottom: 1px solid var(--border); cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 10px; }
+        .search-result-item:hover { background: rgba(230,57,70,0.1); }
+        .search-result-item .result-icon { width: 40px; height: 40px; border-radius: 8px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--primary); }
+        .search-result-item .result-info { flex: 1; }
+        .search-result-item .result-name { font-weight: 700; font-size: 0.9rem; }
+        .search-result-item .result-price { color: var(--primary); font-size: 0.8rem; }
+        .search-no-results { padding: 20px; text-align: center; color: var(--text-muted); }
+
+        /* Back to Top */
+        .back-to-top { position: fixed; bottom: 80px; left: 20px; width: 45px; height: 45px; background: var(--primary); color: var(--bg); border: none; border-radius: 50%; cursor: pointer; z-index: 999; display: none; align-items: center; justify-content: center; font-size: 1.2rem; transition: all 0.3s; box-shadow: 0 5px 20px rgba(230,57,70,0.4); }
+        .back-to-top.visible { display: flex; animation: popIn 0.3s ease; }
+        .back-to-top:hover { transform: translateY(-5px) scale(1.1); box-shadow: 0 10px 30px rgba(230,57,70,0.6); }
+
+        /* Distance Auto Calc */
+        .distance-auto { background: var(--bg); padding: 15px; border-radius: 10px; border: 1px solid var(--border); text-align: center; margin-top: 10px; }
+        .distance-auto .dist-value { color: var(--primary); font-weight: 900; font-size: 1.3rem; }
+        .dist-price { color: var(--primary); font-weight: 700; margin-top: 8px; }
+        .map-link-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #4285f4; color: white; border-radius: 8px; text-decoration: none; font-size: 0.9rem; cursor: pointer; border: none; transition: all 0.3s; font-family: 'Tajawal', sans-serif; }
+        .map-link-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(66,133,244,0.4); }
+    
+        /* ===== ANIME WELCOME CHARACTER ===== */
+        .anime-welcome {
+            text-align: center;
+            padding: 20px 20px 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .anime-welcome .welcome-char {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            background: var(--card);
+            padding: 10px;
+            animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite;
+            transition: all 0.3s;
+        }
+        .anime-welcome .welcome-char:hover {
+            transform: scale(1.1) rotate(5deg);
+            animation: wiggle 0.5s ease, glow 2s ease-in-out infinite;
+        }
+        .anime-welcome .welcome-text {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-top: 15px;
+            animation: neon 3s ease-in-out infinite;
+        }
+        .anime-welcome .welcome-sub {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+        .welcome-bubble {
+            position: relative;
+            display: inline-block;
+        }
+        .welcome-bubble::after {
+            content: '👋 أهلاً وسهلاً!';
+            position: absolute;
+            top: -15px;
+            right: -60px;
+            background: var(--primary);
+            color: var(--bg);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            animation: bounce 1s ease-in-out infinite, popIn 0.5s ease;
+            white-space: nowrap;
+        }
+
+    
+        /* ===== EPIC HERO WELCOME ===== */
+        .epic-hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--bg) 0%, #1a0a0a 50%, var(--bg) 100%);
+        }
+        .epic-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(230,57,70,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(230,57,70,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .epic-hero .character-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+        .epic-hero .character-img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 20px;
+            border: 4px solid var(--primary);
+            box-shadow: 
+                0 0 60px rgba(230,57,70,0.4),
+                0 20px 60px rgba(0,0,0,0.5);
+            animation: float 4s ease-in-out infinite, glow 3s ease-in-out infinite;
+            transition: all 0.5s;
+            object-fit: cover;
+        }
+        .epic-hero .character-img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 
+                0 0 80px rgba(230,57,70,0.6),
+                0 30px 80px rgba(0,0,0,0.6);
+        }
+        .epic-hero .welcome-glow {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--bg);
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            animation: pulse 2s infinite, bounce 1s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(230,57,70,0.5);
+            white-space: nowrap;
+            z-index: 10;
+        }
+        .epic-hero .hero-title {
+            font-size: 3.5rem;
+            color: var(--primary);
+            font-weight: 900;
+            margin: 20px 0 10px;
+            animation: neon 3s ease-in-out infinite;
+            text-align: center;
+        }
+        .epic-hero .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        .epic-hero .hero-price {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--bg);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin: 15px 0;
+            animation: glow 2s ease-in-out infinite, bounce 1s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        .epic-hero .hero-price::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        .epic-hero .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: fadeInUp 1s ease 1s forwards;
+            opacity: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .epic-hero .scroll-down:hover {
+            transform: translateX(-50%) translateY(-10px);
+        }
+        .epic-hero .scroll-down span {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1rem;
+            animation: neon 2s ease-in-out infinite;
+        }
+        .epic-hero .scroll-down i {
+            font-size: 2rem;
+            color: var(--primary);
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+        .epic-hero .floating-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .epic-hero .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { transform: translateY(-10vh) scale(1); opacity: 0.5; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="success" id="successMsg">تمت الإضافة!</div>
+
+    <!-- Marquee Banner -->
+    <div class="marquee-container" id="marqueeContainer">
+        <div class="marquee-content" id="marqueeContent">
+            <span>🔥 أفضل كنزات أنمي بسعر 500 ل.س فقط!</span>
+            <span>⚽ تيشرتات كأس العالم بسعر 1000 ل.س - قطن 100%!</span>
+            <span>🚚 توصيل سريع لجميع المحافظات</span>
+            <span>⭐ جودة عالية - قماش فيسكوز وقطن</span>
+            <span>🎌 تصاميم يابانية أصلية</span>
+            <span>💰 عروض خاصة - لا تفوت الفرصة!</span>
+            <span>📞 تواصل معنا على واتساب</span>
+            <span>🔥 أفضل كنزات أنمي بسعر 500 ل.س فقط!</span>
+            <span>⚽ تيشرتات كأس العالم بسعر 1000 ل.س - قطن 100%!</span>
+            <span>🚚 توصيل سريع لجميع المحافظات</span>
+            <span>⭐ جودة عالية - قماش فيسكوز وقطن</span>
+            <span>🎌 تصاميم يابانية أصلية</span>
+            <span>💰 عروض خاصة - لا تفوت الفرصة!</span>
+            <span>📞 تواصل معنا على واتساب</span>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="logo">
+            <img src="images/IMG_1064.JPG" alt="TY.STYLE">
+            <h1>TY.STYLE</h1>
+        </div>
+        <div class="nav-icons">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <div class="nav-icon" id="userIcon" onclick="toggleUserMenu()">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="nav-icon" onclick="showWishlist()">
+                <i class="fas fa-heart"></i>
+                <span class="cart-count" id="wishlistCount">0</span>
+            </div>
+            <div class="nav-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="nav-icon" onclick="openInstagram()">
+                <i class="fab fa-instagram"></i>
+            </div>
+            <div class="nav-icon" onclick="openWhatsApp()">
+                <i class="fab fa-whatsapp"></i>
+            </div>
+        </div>
+    </header>
+
+    
+    <!-- Anime Welcome Character -->
+    <section class="epic-hero" id="epicHero">
+        <div class="floating-particles">
+            <div class="particle" style="left:10%;animation-delay:0s;"></div>
+            <div class="particle" style="left:20%;animation-delay:1s;"></div>
+            <div class="particle" style="left:30%;animation-delay:2s;"></div>
+            <div class="particle" style="left:50%;animation-delay:0.5s;"></div>
+            <div class="particle" style="left:70%;animation-delay:1.5s;"></div>
+            <div class="particle" style="left:80%;animation-delay:3s;"></div>
+            <div class="particle" style="left:90%;animation-delay:2.5s;"></div>
+        </div>
+
+        <div class="character-container animate-scale">
+            <div class="welcome-glow">🔥 أهلاً وسهلاً بك!</div>
+            <img src="images/60B2F6F2-E91A-48A3-B437-9C37A0CB57B1.jpg" 
+                 alt="Luffy Gear 5 - One Piece" 
+                 class="character-img"
+                 onerror="this.src='images/IMG_1064.JPG'">
+        </div>
+
+        <h1 class="hero-title animate-up delay-1">TY.STYLE</h1>
+        <p class="hero-subtitle animate-up delay-2">
+            👕 أفضل تشكيلة تيشرتات أنمي وكأس العالم<br>
+            ✨ قماش فيسكوز عالي الجودة - كبس حراري مضمون
+        </p>
+        <div class="hero-price animate-up delay-3">500 ل.س فقط!</div>
+        <div class="old-price animate-up delay-4" style="margin-top:10px;">كنزات أنمي 500 ل.س | تيشرتات كأس العالم 1000 ل.س</div>
+        <br>
+        <a href="#categories" class="btn animate-up delay-5" onclick="playSound('click')">🛒 تسوق الآن</a>
+
+        <div class="scroll-down" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+            <span style="font-size:1.2rem;background:var(--primary);color:var(--bg);padding:10px 25px;border-radius:50px;font-weight:900;animation:pulse 1.5s infinite;">👇 انزل لتحت للتسوق</span>
+            <i class="fas fa-chevron-down" style="font-size:2.5rem;animation:bounce 1s infinite;"></i>
+            <i class="fas fa-chevron-down" style="font-size:2rem;animation:bounce 1s infinite 0.2s;opacity:0.7;"></i>
+        </div>
+    </section>
+
+    <section class="hero" style="display:none;">
+        <img src="images/IMG_1064.JPG" alt="TY.STYLE" class="animate-scale">
+        <h2 class="animate-up glitch" data-text="TY.STYLE">TY.STYLE</h2>
+        <div class="typing animate-up delay-1" id="typingText"></div>
+        <p class="animate-up delay-2">أفضل تشكيلة كنزات أنمي وتيشرتات كأس العالم بأجود الخامات</p>
+        <div class="price animate-up delay-3">500 ل.س فقط!</div>
+        <div class="old-price animate-up delay-4">كنزات أنمي 500 ل.س | تيشرتات كأس العالم 1000 ل.س</div>
+        <br>
+        <a href="#categories" class="btn animate-up delay-5" onclick="playSound('click')">تسوق الآن</a>
+    </section>
+
+    <!-- BUNDLE SPIN WHEEL SECTION -->
+    <section class="bundle-section" id="bundleSection">
+        <div class="bundle-header">
+            <div class="bundle-badge">🔥 عرض محدود 🔥</div>
+            <h2 class="bundle-title">بكج 3 كنزات أنمي</h2>
+            <p class="bundle-subtitle">عرض حصري - 3 تيشرتات أنمي بسعر مغري!</p>
+            <div class="bundle-price-box">
+                <span class="bundle-old-price">1500 ل.س</span>
+                <span class="bundle-new-price">1000 ل.س فقط!</span>
+                <span class="bundle-savings">وفر 500 ل.س</span>
+            </div>
+        </div>
+
+        <div class="bundle-showcase" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1000px;margin:0 auto 30px;padding:0 20px;">
+            <div class="bundle-item" style="background:var(--card);border-radius:15px;overflow:hidden;border:2px solid var(--primary);animation:popIn 0.5s ease;">
+                <img src="images/908EB193-E6BC-46B4-9700-DB9C2FA75659.jpg" alt="تيشرت لوفي جير 5" style="width:100%;height:280px;object-fit:cover;display:block;">
+                <div style="padding:15px;text-align:center;">
+                    <div style="font-weight:700;font-size:1.1rem;">تيشرت لوفي جير 5</div>
+                    <div style="color:var(--primary);font-size:0.9rem;margin-top:5px;">ون بيس</div>
+                </div>
+            </div>
+            <div class="bundle-item" style="background:var(--card);border-radius:15px;overflow:hidden;border:2px solid var(--primary);animation:popIn 0.5s ease 0.2s both;">
+                <img src="images/B4348153-B15D-46A9-B14C-8807D4DB5E38.jpg" alt="تيشرت زينيتسو" style="width:100%;height:280px;object-fit:cover;display:block;">
+                <div style="padding:15px;text-align:center;">
+                    <div style="font-weight:700;font-size:1.1rem;">تيشرت زينيتسو</div>
+                    <div style="color:var(--primary);font-size:0.9rem;margin-top:5px;">ديمون سلاير</div>
+                </div>
+            </div>
+            <div class="bundle-item" style="background:var(--card);border-radius:15px;overflow:hidden;border:2px solid var(--primary);animation:popIn 0.5s ease 0.4s both;">
+                <img src="images/C5399B44-8A7C-44EB-B6FA-38F69F4C4FDB.jpg" alt="تيشرت إيتاشي" style="width:100%;height:280px;object-fit:cover;display:block;">
+                <div style="padding:15px;text-align:center;">
+                    <div style="font-weight:700;font-size:1.1rem;">تيشرت إيتاشي</div>
+                    <div style="color:var(--primary);font-size:0.9rem;margin-top:5px;">ناروتو</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:30px;">
+            <button class="btn-submit" onclick="addBundleToCart()" style="display:inline-block;width:auto;padding:15px 50px;font-size:1.2rem;font-family:'Tajawal',sans-serif;">
+                <i class="fas fa-cart-plus"></i> أضف البكج للسلة - 1000 ل.س
+            </button>
+        </div>
+
+        <div class="bundle-summary" style="max-width:500px;margin:0 auto 30px;padding:20px;background:var(--card);border-radius:15px;border:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:1.1rem;">
+                <span>السعر الأصلي:</span>
+                <span style="text-decoration:line-through;color:var(--text-muted);">1500 ل.س</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:1.1rem;">
+                <span>سعر البكج:</span>
+                <span style="color:var(--primary);font-weight:700;">1000 ل.س</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:1.1rem;">
+                <span>التوفير:</span>
+                <span style="color:var(--success);font-weight:700;">500 ل.س</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:1.3rem;font-weight:900;color:var(--primary);border-top:2px solid var(--border);padding-top:15px;margin-top:15px;">
+                <span>الإجمالي:</span>
+                <span>1000 ل.س</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <h2 class="reveal">الأقسام</h2>
+        <div class="cat-grid" id="catGrid"></div>
+    </section>
+
+    <section class="products" id="products">
+        <h2 class="reveal">تشكيلتنا المميزة</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="info-section" id="infoSection">
+        <div class="info-card reveal tilt-3d">
+            <i class="fas fa-truck"></i>
+            <h3>الشحن</h3>
+            <p>شحن للمحافظات جملة فقط<br>توصيل دمشق: 250 ل.س (&lt;5km) - 400 ل.س (&gt;5km)</p>
+        </div>
+        <div class="info-card reveal delay-1 tilt-3d">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>موقعنا</h3>
+            <p>دمشق - الميدان<br>أبو حبل مقابل أفران الحمامي</p>
+        </div>
+        <div class="info-card reveal delay-2 tilt-3d">
+            <i class="fas fa-tshirt"></i>
+            <h3>الجودة</h3>
+            <p>قماش فيسكوز عالي الجودة<br>مقاسات: XL و XXL</p>
+        </div>
+        <div class="info-card reveal delay-3 tilt-3d">
+            <i class="fas fa-print"></i>
+            <h3>الكبس</h3>
+            <p>كبس حراري بجودة عالية<br>ضمان على الطباعة</p>
+        </div>
+    </section>
+
+    <footer class="footer" id="footer">
+        <h3>TY.STYLE</h3>
+        <p>متجر متخصص بملابس الأنمي الأصلية</p>
+        <p><i class="fas fa-phone"></i> 0991125076</p>
+        <p><i class="fas fa-map-marker-alt"></i> دمشق - الميدان</p>
+        <div class="social">
+            <a href="#" onclick="playSound('click'); openInstagram(); return false;"><i class="fab fa-instagram"></i></a>
+            <a href="#" onclick="playSound('click'); openWhatsApp(); return false;"><i class="fab fa-whatsapp"></i></a>
+            <a href="tel:+963991125076" onclick="playSound('click')"><i class="fas fa-phone"></i></a>
+        </div>
+    </footer>
+
+    <!-- Cart -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>سلة المشتريات</h2>
+            <button onclick="playSound('close'); toggleCart()" style="background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer;transition:all 0.3s;"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-total">المجموع: <span id="cartTotal">0</span> ل.س</div>
+        <button class="btn-checkout" onclick="playSound('success'); openCheckout()">إتمام الطلب</button>
+    </div>
+
+    <!-- Checkout -->
+    <div class="checkout-form" id="checkoutForm">
+        <div class="form-content">
+            <button onclick="playSound('close'); closeCheckout()" style="float:left;background:none;border:none;color:var(--text);font-size:1.2rem;cursor:pointer;transition:all 0.3s;"><i class="fas fa-times"></i></button>
+            <h2>إتمام الطلب</h2>
+            <div id="orderSummary" style="margin-bottom:20px;padding:15px;background:var(--bg);border-radius:10px;"></div>
+            <div class="form-group">
+                <label>الاسم الكامل *</label>
+                <input type="text" id="custName" required onfocus="playSound('focus')">
+            </div>
+            <div class="form-group">
+                <label>رقم الهاتف *</label>
+                <input type="tel" id="custPhone" required placeholder="09XXXXXXXX" onfocus="playSound('focus')">
+            </div>
+            <div class="form-group">
+                <label>العنوان التفصيلي *</label>
+                <textarea id="custAddress" rows="2" required placeholder="اسم الشارع، البناية، الطابق..." onfocus="playSound('focus')"></textarea>
+            </div>
+            <div class="form-group">
+                <label>الموقع والمسافة *</label>
+                <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:10px;">
+                    <i class="fas fa-info-circle"></i> أدخل اسم منطقتك وسيتم حساب المسافة تلقائياً من الميدان
+                </p>
+                <div style="display:grid;gap:10px;margin-bottom:10px;">
+                    <input type="text" id="custCity" placeholder="اسم المنطقة (مثال: الميدان، المزة، المالكي...)" required onfocus="playSound('focus')" oninput="autoCalcDistance()">
+                </div>
+                <div class="distance-auto" id="distanceDisplay" style="display:none;">
+                    <div><i class="fas fa-route"></i> المسافة من الميدان: <span class="dist-value" id="distValue">--</span> كم</div>
+                    <div class="dist-price" id="distPrice">سعر التوصيل: -- ل.س</div>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=33.5138,36.2765" target="_blank" class="map-link-btn" style="margin-top:10px;">
+                    <i class="fas fa-map-marker-alt"></i> افتح Google Maps
+                </a>
+            </div>
+            <div class="form-group">
+                <label>طريقة الدفع *</label>
+                <div class="payment-methods">
+                    <div class="payment-method active" onclick="selectPayment(this, 'cash')" id="payCash">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>نقدي عند التوصيل</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment(this, 'shamcash')" id="payShamCash">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>شام كاش</span>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:15px;background:var(--bg);border-radius:10px;margin-bottom:15px;transition:all 0.3s;" class="hover-glow">
+                <span>التوصيل:</span>
+                <span id="deliveryPrice" style="color:var(--primary);font-weight:700;">0 ل.س</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:15px;background:var(--bg);border-radius:10px;margin-bottom:20px;font-size:1.2rem;font-weight:700;">
+                <span>الإجمالي:</span>
+                <span id="finalTotal" style="color:var(--primary);">0 ل.س</span>
+            </div>
+            <button class="btn-submit" onclick="playSound('success'); submitOrder()"><i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب</button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="playSound('close'); closeModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-body">
+                <img id="modalImg" src="" alt="">
+                <div class="modal-details">
+                    <h2 id="modalTitle"></h2>
+                    <div class="price" id="modalPrice"></div>
+                    <p id="modalDesc" style="color:var(--text-muted);margin-bottom:20px;"></p>
+                    <div style="margin-bottom:15px;">
+                        <label style="display:block;margin-bottom:8px;font-weight:700;">المقاس:</label>
+                        <div class="size-btns">
+                            <button class="active" onclick="playSound('click'); selectSize(this,'XL')">XL</button>
+                            <button onclick="playSound('click'); selectSize(this,'XXL')">XXL</button>
+                        </div>
+                    </div>
+                    <div style="margin-bottom:20px;">
+                        <label style="display:block;margin-bottom:8px;font-weight:700;">اللون:</label>
+                        <div class="color-btns" id="modalColors"></div>
+                    </div>
+                    <button class="btn-submit" onclick="playSound('success'); addModalCart()"><i class="fas fa-shopping-cart"></i> أضف إلى السلة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin -->
+    <button class="admin-btn" onclick="playSound('click'); openAdmin()"><i class="fas fa-cog"></i></button>
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <button onclick="playSound('close'); closeAdmin()" style="float:left;background:none;border:none;color:var(--text);font-size:1.2rem;cursor:pointer;transition:all 0.3s;"><i class="fas fa-times"></i></button>
+            <h2>لوحة التحكم</h2>
+            <div id="loginSection" style="text-align:center;">
+                <p style="margin-bottom:15px;">أدخل كلمة السر</p>
+                <input type="password" id="adminPass" placeholder="كلمة السر" style="padding:12px;width:250px;text-align:center;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;transition:all 0.3s;" onfocus="playSound('focus')">
+                <br><br>
+                <button class="btn-save" onclick="playSound('success'); checkPass()">دخول</button>
+            </div>
+            <div id="adminControls" style="display:none;">
+                <div style="display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap;">
+                    <button class="btn-save" onclick="exportData()" style="background:#22c55e;"><i class="fas fa-download"></i> حفظ JSON</button>
+                    <button class="btn-save" onclick="importData()" style="background:#3b82f6;"><i class="fas fa-upload"></i> استيراد JSON</button>
+                    <button class="btn-save" onclick="createShareLink()" style="background:#f59e0b; color:#000;"><i class="fas fa-link"></i> 🔗 إنشاء رابط مشاركة</button>
+                    <input type="file" id="importFile" accept=".json" style="display:none;" onchange="handleImport(event)">
+                </div>
+                <div id="shareLinkBox" style="display:none;margin-bottom:15px;padding:15px;background:var(--bg);border-radius:10px;border:2px solid var(--primary);">
+                    <p style="margin-bottom:10px;font-weight:700;color:var(--primary);">📋 انسخ هذا الرابط وأرسله لأي شخص:</p>
+                    <input type="text" id="shareLinkUrl" readonly style="width:100%;padding:10px;background:#000;border:1px solid var(--border);color:var(--text);border-radius:8px;font-family:monospace;font-size:0.85rem;" onclick="this.select()">
+                    <button class="btn-save" onclick="copyShareLink()" style="margin-top:10px;width:100%;"><i class="fas fa-copy"></i> نسخ الرابط</button>
+                </div>
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchAdminTab('products', this)">المنتجات</button>
+                    <button class="admin-tab" onclick="switchAdminTab('orders', this)">الطلبات</button>
+                    <button class="admin-tab" onclick="switchAdminTab('theme', this)">الثيم</button>
+                    <button class="admin-tab" onclick="switchAdminTab('stats', this)">الإحصائيات</button>
+                    <button class="admin-tab" onclick="switchAdminTab('settings', this)">الإعدادات</button>
+                </div>
+
+                <div class="admin-section active" id="tab-products">
+                    <h3 style="margin-bottom:15px;color:var(--primary);">إضافة منتج جديد</h3>
+                    <input type="text" id="newName" placeholder="اسم المنتج" onfocus="playSound('focus')">
+                    <input type="number" id="newPrice" placeholder="السعر" onfocus="playSound('focus')">
+                    <input type="text" id="newImage" placeholder="رابط الصورة" onfocus="playSound('focus')">
+                    <input type="text" id="newColors" placeholder="الألوان: white,black,red" onfocus="playSound('focus')">
+                    <select id="newCat" onfocus="playSound('focus')"></select>
+                    <textarea id="newDesc" rows="2" placeholder="وصف المنتج" onfocus="playSound('focus')"></textarea>
+                    <button class="btn-save" onclick="playSound('success'); addProduct()">إضافة منتج</button>
+
+                    <h3 style="margin:25px 0 15px;color:var(--primary);">قائمة المنتجات</h3>
+                    <div id="adminProductList"></div>
+                </div>
+
+                <div class="admin-section" id="tab-orders">
+                    <h3 style="margin-bottom:15px;color:var(--primary);">الطلبات</h3>
+                    <div id="ordersList"></div>
+                </div>
+
+                <div class="admin-section" id="tab-theme">
+                    <h3 style="margin-bottom:15px;color:var(--primary);">اختيار لون الموقع</h3>
+                    <div class="theme-switcher">
+                        <div class="theme-option purple active" onclick="playSound('click'); selectTheme('purple')" id="themePurple">
+                            <div class="theme-label">Purple Theme</div>
+                            <div class="theme-colors">
+                                <span style="background:#F2EEBF;"></span>
+                                <span style="background:#320C35;"></span>
+                            </div>
+                            <div class="theme-preview">بنفسجي أنيق</div>
+                        </div>
+                        <div class="theme-option blue" onclick="playSound('click'); selectTheme('blue')" id="themeBlue">
+                            <div class="theme-label">Blue Theme</div>
+                            <div class="theme-colors">
+                                <span style="background:#0E79B2;"></span>
+                                <span style="background:#191923;"></span>
+                                <span style="background:#FBFEF9;"></span>
+                            </div>
+                            <div class="theme-preview">أزرق عصري</div>
+                        </div>
+                    </div>
+                    <button class="btn-save" onclick="playSound('success'); applyTheme()">تطبيق اللون</button>
+                </div>
+
+                <div class="admin-section" id="tab-stats">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="statOrders">0</h3>
+                            <p>الطلبات</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="statRevenue">0</h3>
+                            <p>المبيعات (ل.س)</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="statProducts">0</h3>
+                            <p>المنتجات</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="statCart">0</h3>
+                            <p>في السلة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-section" id="tab-settings">
+                    <h3 style="margin-bottom:15px;color:var(--primary);">إعدادات المتجر</h3>
+                    <input type="text" id="setPhone" value="0991125076" placeholder="رقم الهاتف" onfocus="playSound('focus')">
+                    <input type="text" id="setAddress" value="دمشق - الميدان" placeholder="العنوان" onfocus="playSound('focus')">
+                    <input type="number" id="setNear" value="250" placeholder="توصيل قريب" onfocus="playSound('focus')">
+                    <input type="number" id="setFar" value="400" placeholder="توصيل بعيد" onfocus="playSound('focus')">
+                    <input type="text" id="setInsta" value="ty_style1" placeholder="اسم حساب الانستغرام" onfocus="playSound('focus')">
+                    <button class="btn-save" onclick="playSound('success'); saveSettings()">حفظ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== ENHANCED AUDIO =====
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+        let masterGain = null;
+
+        function initAudio() { 
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.3;
+                masterGain.connect(audioCtx.destination);
+            }
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(1200, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.1);
+                    gain.gain.setValueAtTime(0.4, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } else if (type === 'success') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(masterGain);
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0, now + i * 0.08);
+                        gain.gain.linearRampToValueAtTime(0.3, now + i * 0.08 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.3);
+                        osc.start(now + i * 0.08);
+                        osc.stop(now + i * 0.08 + 0.3);
+                    });
+                } else if (type === 'error') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(200, now);
+                    osc.frequency.linearRampToValueAtTime(150, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'add') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+                    gain.gain.setValueAtTime(0.4, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } else if (type === 'close') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    osc.frequency.exponentialRampToValueAtTime(400, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'focus') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.type = 'sine';
+                    osc.frequency.value = 1000;
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'hover') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.type = 'sine';
+                    osc.frequency.value = 2000;
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+                    osc.start(now);
+                    osc.stop(now + 0.03);
+                } else if (type === 'delete') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(200, now + 0.15);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                }
+            } catch(e) {}
+        }
+
+        // ===== TYPING EFFECT =====
+        const phrases = ["أنمي ياباني أصلي 🇯🇵", "أسعار منافسة 💰", "توصيل سريع 🚚", "جودة عالية ⭐"];
+        let phraseIdx = 0, charIdx = 0, isDel = false;
+        function typeEffect() {
+            const el = document.getElementById('typingText');
+            if (!el) return;
+            const cur = phrases[phraseIdx];
+            if (isDel) { el.textContent = cur.substring(0, charIdx - 1); charIdx--; }
+            else { el.textContent = cur.substring(0, charIdx + 1); charIdx++; }
+            let spd = isDel ? 40 : 80;
+            if (!isDel && charIdx === cur.length) { spd = 2500; isDel = true; }
+            else if (isDel && charIdx === 0) { isDel = false; phraseIdx = (phraseIdx + 1) % phrases.length; spd = 600; }
+            setTimeout(typeEffect, spd);
+        }
+
+        // ===== DATA =====
+        let categories = [
+            { id: 'all', name: 'الكل', icon: 'fa-th' },
+            { id: 'hoodie', name: 'كنزات أنمي', icon: 'fa-tshirt' },
+            { id: 'worldcup', name: 'كأس العالم ⚽', icon: 'fa-futbol' }
+        ];
+
+        // Products with NEW images (single image per product, no flip)
+        let products = [
+            { id: 1, name: "تيشيرت مادارا - أبيض", price: 500, image: "images/IMG_0762.jpg", colors: ["white"], category: "hoodie", desc: "قماش فيسكوز، كبس حراري" },
+            { id: 2, name: "تيشيرت مادارا - بني", price: 500, image: "images/IMG_0764.jpg", colors: ["#C4A484"], category: "hoodie", desc: "تصميم أنيق وعصري" },
+            { id: 3, name: "تيشيرت إيتاشي - أزرق", price: 500, image: "images/IMG_0761.jpg", colors: ["#87CEEB"], category: "hoodie", desc: "تصميم مميز" },
+            { id: 4, name: "تيشيرت هجوم العمالقة", price: 500, image: "images/IMG_0767.jpg", colors: ["white"], category: "hoodie", desc: "تصميم إرين ييغر" },
+            { id: 5, name: "تيشيرت لوفي جير 5", price: 500, image: "images/IMG_0768.jpg", colors: ["#0000CD"], category: "hoodie", desc: "مونكي دي لوفي" },
+            { id: 6, name: "تيشيرت غوجو ساتورو - أسود", price: 500, image: "images/IMG_0765.jpg", colors: ["black"], category: "hoodie", desc: "جوجوتسو كايزن" },
+            { id: 7, name: "تيشيرت غوجو ساتورو - نعناعي", price: 500, image: "images/IMG_0766.jpg", colors: ["#98FB98"], category: "hoodie", desc: "تصميم فريد" },
+            { id: 8, name: "تيشيرت مادارا - أسود", price: 500, image: "images/IMG_0763.jpg", colors: ["black"], category: "hoodie", desc: "تصميم كلاسيكي" },
+            { id: 9, name: "تيشيرت الأرجنتين 🇦🇷", price: 1000, image: "images/A935E671-E102-40D2-879C-EA99E19D99FD.jpg", colors: ["white"], category: "worldcup", desc: "تيشيرت كأس العالم - قماش قطن 100% - مقاس واحد" },
+            { id: 10, name: "تيشيرت ألمانيا 🇩🇪", price: 1000, image: "images/D1ECB61D-3744-486B-B6B5-D0B58629B23E.jpg", colors: ["white"], category: "worldcup", desc: "تيشيرت كأس العالم - قماش قطن 100% - مقاس واحد" },
+            { id: 11, name: "تيشيرت إسبانيا 🇪🇸", price: 1000, image: "images/130252F0-9CD9-49C1-B695-84807F9F931E.jpg", colors: ["white"], category: "worldcup", desc: "تيشيرت كأس العالم - قماش قطن 100% - مقاس واحد" },
+            { id: 12, name: "تيشيرت البرتغال 🇵🇹", price: 1000, image: "images/A064AF85-972F-4CF1-A7FE-F6763DC071AB.jpg", colors: ["white"], category: "worldcup", desc: "تيشيرت كأس العالم - قماش قطن 100% - مقاس واحد" },
+            { id: 13, name: "تيشيرت إنجلترا 🏴󠁧󠁢󠁥󠁮󠁧󠁿", price: 1000, image: "images/BC596992-48FB-433B-99A1-639C3949F1ED.jpg", colors: ["white"], category: "worldcup", desc: "تيشيرت كأس العالم - قماش قطن 100% - مقاس واحد" },
+            { id: 14, name: "تيشيرت البرازيل 🇧🇷", price: 1000, image: "images/94EE2B6A-0858-4C3E-B8A3-59D6DB152C1A.jpg", colors: ["white"], category: "worldcup", desc: "تيشيرت كأس العالم - قماش قطن 100% - مقاس واحد" },
+            { id: 15, name: "تيشيرت فرنسا 🇫🇷", price: 1000, image: "images/F4E0EDA3-30B5-419F-988E-04BE10460D3E.jpg", colors: ["white"], category: "worldcup", desc: "تيشيرت كأس العالم - قماش قطن 100% - مقاس واحد" },
+            { id: 16, name: "تيشيرت نيزوكو - بنفسجي", price: 500, image: "images/EB86D634-B873-4C30-B07C-D1AA59941798.jpg", colors: ["#9B7CB6"], category: "hoodie", desc: "نيزوكو كامادو - ديمون سلاير" },
+            { id: 17, name: "تيشيرت لوفي - أبيض", price: 500, image: "images/62B75D2B-733A-4B24-90AB-E7A88864959F.jpg", colors: ["white"], category: "hoodie", desc: "مونكي دي لوفي - ون بيس" },
+            { id: 18, name: "تيشيرت ناروتو - رمادي", price: 500, image: "images/6AEE2E34-31FE-4DC0-94FD-44DC7770E845.jpg", colors: ["#808080"], category: "hoodie", desc: "ناروتو أوزوماكي" },
+            { id: 19, name: "تيشيرت زينيتسو - أخضر", price: 500, image: "images/4CCDC661-48F5-4FD5-AACE-03E83C8EA0F2.jpg", colors: ["#228B22"], category: "hoodie", desc: "زينيتسو أغاتسوما - ديمون سلاير" },
+            { id: 20, name: "تيشيرت إيتاشي - أزرق", price: 500, image: "images/B59E65A5-905A-4CF2-B10B-581DE6930917.jpg", colors: ["#0000FF"], category: "hoodie", desc: "إيتاشي أوتشيها" }
+        ];
+
+        // BUNDLE products - 6 items for spin wheel (using new images, single image each)
+        let bundleProducts = [
+            { id: 'b1', name: "تيشيرت نيزوكو - بنفسجي", image: "images/EB86D634-B873-4C30-B07C-D1AA59941798.jpg", price: 500, color: "بنفسجي", colorCode: "#9B7CB6", category: "hoodie" },
+            { id: 'b2', name: "تيشيرت لوفي - أبيض", image: "images/62B75D2B-733A-4B24-90AB-E7A88864959F.jpg", price: 500, color: "أبيض", colorCode: "#FFFFFF", category: "hoodie" },
+            { id: 'b3', name: "تيشيرت ناروتو - رمادي", image: "images/6AEE2E34-31FE-4DC0-94FD-44DC7770E845.jpg", price: 500, color: "رمادي", colorCode: "#808080", category: "hoodie" },
+            { id: 'b4', name: "تيشيرت زينيتسو - أخضر", image: "images/4CCDC661-48F5-4FD5-AACE-03E83C8EA0F2.jpg", price: 500, color: "أخضر", colorCode: "#228B22", category: "hoodie" },
+            { id: 'b5', name: "تيشيرت إيتاشي - أزرق", image: "images/B59E65A5-905A-4CF2-B10B-581DE6930917.jpg", price: 500, color: "أزرق", colorCode: "#0000FF", category: "hoodie" }
+        ];
+
+        let cart = [];
+        let selectedProduct = null;
+        let selectedSize = 'XL';
+        let selectedColor = null;
+        let currentCat = 'all';
+        let selectedPayment = 'cash';
+        const ADMIN_PASS = 'Taem*1234';
+        let settings = { phone: '0991125076', address: 'دمشق - الميدان', near: 250, far: 400, insta: 'ty_style1' };
+        let selectedTheme = 'purple';
+        let orders = JSON.parse(localStorage.getItem('ty_orders') || '[]');
+        let wishlist = JSON.parse(localStorage.getItem('ty_wishlist') || '[]');
+        let currentUser = JSON.parse(localStorage.getItem('ty_currentUser')) || null;
+        let users = JSON.parse(localStorage.getItem('ty_users')) || [];
+        let userOrders = JSON.parse(localStorage.getItem('ty_userOrders')) || {};
+
+        // Distance data for Damascus areas (approximate km from Al-Midan)
+        const damascusAreas = {
+            'الميدان': 0,
+            'المالكي': 1.5,
+            'الصالحية': 2,
+            'الموظفين': 2.5,
+            'المزة': 3,
+            'المزة جبل': 4,
+            'الركن الديني': 1.8,
+            'الشعلان': 1.2,
+            'الحريقة': 0.8,
+            'الحميدية': 1,
+            'باب توما': 1.5,
+            'باب شرقي': 1.3,
+            'القصاع': 1.8,
+            'القنوات': 2.2,
+            'القابون': 4.5,
+            'جوبر': 4,
+            'برزة': 5,
+            'ركن الدين': 3.5,
+            'المهاجرين': 3,
+            'مساكن برزة': 5.5,
+            'الزاهرة': 2.5,
+            'السيدة زينب': 3.5,
+            'كفرسوسة': 4,
+            'الفحامة': 2,
+            'الجسر الأبيض': 3,
+            'الشاغور': 1.5,
+            'ساروجة': 1.2,
+            'الاموي': 1,
+            'العدوي': 2,
+            'الكيوان': 3.5,
+            'المنشية': 2.8,
+            'النزهة': 3.2,
+            'المزة 86': 4.5,
+            'المزة فيلات': 5,
+            'الفيدان': 1.5,
+            'الدحاديل': 2,
+            'الصناعة': 2.5,
+            'العمارة': 3,
+            'الحسنين': 1.8,
+            'الطبالة': 1.2,
+            'الفردوس': 2.5,
+            'البلدية': 1.5,
+            'المرجة': 2.5,
+            'الصالحية الجديدة': 3,
+            'العباسيين': 3.5,
+            'التضامن': 5,
+            'اليرموك': 2.5,
+            'السيدة عائشة': 2,
+            'الأسد': 2.2,
+            'الحمرا': 1.8,
+            'الوعر': 4,
+            'الوعر الجديد': 5,
+            'الشيخ سعد': 3.5,
+            'الحجر الأسود': 3,
+            'التل': 4.5,
+            'الديماس': 6,
+            'جديدة عرطوز': 7,
+            'داريا': 5,
+            'المليحة': 6,
+            'النشر': 4,
+            'المعظمية': 5,
+            'الزبداني': 25,
+            'النبك': 45,
+            'يبرود': 50,
+            'القطيفة': 40,
+            'الرحيبة': 35,
+            'الضمير': 30,
+            'دوما': 12,
+            'حرستا': 8,
+            'الرستن': 20,
+            'تلبيسة': 15,
+            'الحولة': 18,
+            'القصير': 120,
+            'البوكمال': 450,
+            'الرقة': 350,
+            'الحسكة': 500,
+            'القامشلي': 550,
+            'حلب': 300,
+            'حمص': 140,
+            'حماة': 190,
+            'اللاذقية': 280,
+            'طرطوس': 260,
+            'درعا': 100,
+            'السويداء': 110,
+            'القنيطرة': 60,
+            'إدلب': 280,
+            'أريحا': 270,
+            'جسر الشغور': 290,
+            'السقيلبية': 200,
+            'مصياف': 210,
+            'الدريكيش': 240,
+            'بانياس': 250,
+            'الشيخ بدر': 270,
+            'صفيتا': 290,
+            'القرداحة': 270,
+            ' جبلة': 300,
+            'الحفة': 310,
+            'الكسب': 320,
+            'سلمية': 220,
+            'تدمر': 200,
+            'السخنة': 180,
+            'الثورة': 160,
+            'الرستن': 20,
+            'تلبيسة': 15,
+            'الحولة': 18,
+            'القصير': 120,
+            'البوكمال': 450,
+            'الرقة': 350,
+            'الحسكة': 500,
+            'القامشلي': 550,
+            'حلب': 300,
+            'حمص': 140,
+            'حماة': 190,
+            'اللاذقية': 280,
+            'طرطوس': 260,
+            'درعا': 100,
+            'السويداء': 110,
+            'القنيطرة': 60,
+            'إدلب': 280,
+            'أريحا': 270,
+            'جسر الشغور': 290,
+            'السقيلبية': 200,
+            'مصياف': 210,
+            'الدريكيش': 240,
+            'بانياس': 250,
+            'الشيخ بدر': 270,
+            'صفيتا': 290,
+            'القرداحة': 270,
+            ' جبلة': 300,
+            'الحفة': 310,
+            'الكسب': 320,
+            'سلمية': 220,
+            'تدمر': 200,
+            'السخنة': 180,
+            'الثورة': 160
+        };
+
+        let spinResult = [];
+        let isSpinning = false;
+
+        // ===== SPIN WHEEL =====
+        function initWheel() {
+            const wheel = document.getElementById('spinWheel');
+            if (!wheel) return;
+
+            const segmentCount = bundleProducts.length;
+            const anglePerSegment = 360 / segmentCount;
+            const colors = ['#e63946', '#c1121f', '#ff6b7a', '#d62828', '#f77f00', '#fcbf49'];
+
+            wheel.innerHTML = '';
+
+            bundleProducts.forEach((product, index) => {
+                const segment = document.createElement('div');
+                segment.className = 'wheel-segment';
+                segment.style.transform = `rotate(${index * anglePerSegment}deg)`;
+                segment.style.background = `conic-gradient(from 0deg, ${colors[index % colors.length]} 0deg, ${colors[(index + 1) % colors.length]} ${anglePerSegment}deg)`;
+
+                const img = document.createElement('img');
+                img.src = product.image;
+                img.alt = product.name;
+                img.style.transform = `rotate(${-index * anglePerSegment}deg)`;
+
+                const span = document.createElement('span');
+                span.textContent = product.name;
+                span.style.transform = `rotate(${-index * anglePerSegment}deg)`;
+
+                segment.appendChild(img);
+                segment.appendChild(span);
+                wheel.appendChild(segment);
+            });
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const wheel = document.getElementById('spinWheel');
+            const btn = document.getElementById('spinBtn');
+            const result = document.getElementById('bundleResult');
+
+            btn.disabled = true;
+            btn.classList.add('spinning');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الدوران...';
+
+            // Hide previous result
+            result.classList.remove('active');
+
+            // Random rotation (5-10 full spins + random segment)
+            const spins = 5 + Math.floor(Math.random() * 5);
+            const randomSegment = Math.floor(Math.random() * bundleProducts.length);
+            const segmentAngle = 360 / bundleProducts.length;
+            const finalAngle = (spins * 360) + (randomSegment * segmentAngle) + (Math.random() * segmentAngle);
+
+            wheel.style.transform = `rotate(${finalAngle}deg)`;
+
+            playSound('success');
+
+            setTimeout(() => {
+                // Select 3 random products
+                spinResult = [];
+                const available = [...bundleProducts];
+                for (let i = 0; i < 3; i++) {
+                    const idx = Math.floor(Math.random() * available.length);
+                    spinResult.push(available[idx]);
+                    available.splice(idx, 1);
+                }
+
+                showSpinResult();
+
+                btn.disabled = false;
+                btn.classList.remove('spinning');
+                btn.innerHTML = '<i class="fas fa-dice"></i> اضغط هنا للحصول على بكج عشوائي';
+                isSpinning = false;
+            }, 4000);
+        }
+
+        function showSpinResult() {
+            const result = document.getElementById('bundleResult');
+            const grid = document.getElementById('bundleResultGrid');
+
+            grid.innerHTML = spinResult.map((item, i) => `
+                <div class="bundle-result-item" style="animation-delay: ${i * 0.2}s">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="name">${item.name}</div>
+                    <div class="color-tag" style="background:${item.colorCode}33;color:${item.colorCode};border:1px solid ${item.colorCode}">${item.color}</div>
+                </div>
+            `).join('');
+
+            result.classList.add('active');
+            playSound('success');
+
+            // Scroll to result
+            result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function addBundleToCart() {
+            const bundleItem = {
+                id: 'bundle_' + Date.now(),
+                name: 'بكج 3 كنزات أنمي (لوفي + زينيتسو + إيتاشي)',
+                price: 1000,
+                image: 'images/908EB193-E6BC-46B4-9700-DB9C2FA75659.jpg',
+                size: 'XL',
+                color: 'mixed',
+                isBundle: true,
+                bundleItems: [
+                    { name: 'تيشرت لوفي جير 5', image: 'images/908EB193-E6BC-46B4-9700-DB9C2FA75659.jpg' },
+                    { name: 'تيشرت زينيتسو', image: 'images/B4348153-B15D-46A9-B14C-8807D4DB5E38.jpg' },
+                    { name: 'تيشرت إيتاشي', image: 'images/C5399B44-8A7C-44EB-B6FA-38F69F4C4FDB.jpg' }
+                ]
+            };
+
+            cart.push(bundleItem);
+            updateCart();
+
+            showSuccess('تم إضافة البكج للسلة! 🔥');
+            playSound('success');
+            pulseCart();
+        }
+
+        // ===== AUTO DISTANCE CALCULATION =====
+        function autoCalcDistance() {
+            const cityInput = document.getElementById('custCity');
+            const display = document.getElementById('distanceDisplay');
+            const distValue = document.getElementById('distValue');
+            const distPrice = document.getElementById('distPrice');
+            const deliveryPriceEl = document.getElementById('deliveryPrice');
+            const finalTotalEl = document.getElementById('finalTotal');
+
+            if (!cityInput || !display) return;
+
+            const cityName = cityInput.value.trim();
+            if (!cityName) {
+                display.style.display = 'none';
+                return;
+            }
+
+            // Find matching area
+            let distance = null;
+            let matchedArea = null;
+
+            for (const [area, dist] of Object.entries(damascusAreas)) {
+                if (cityName.includes(area) || area.includes(cityName)) {
+                    distance = dist;
+                    matchedArea = area;
+                    break;
+                }
+            }
+
+            // Fuzzy matching for partial names
+            if (distance === null) {
+                for (const [area, dist] of Object.entries(damascusAreas)) {
+                    if (area.includes(cityName.substring(0, 3)) || cityName.includes(area.substring(0, 3))) {
+                        distance = dist;
+                        matchedArea = area;
+                        break;
+                    }
+                }
+            }
+
+            if (distance !== null) {
+                const price = distance <= 5 ? settings.near : settings.far;
+
+                if (distValue) distValue.textContent = distance.toFixed(1);
+                if (distPrice) distPrice.textContent = 'سعر التوصيل: ' + price + ' ل.س';
+                if (display) display.style.display = 'block';
+
+                if (deliveryPriceEl) deliveryPriceEl.textContent = price + ' ل.س';
+                const itemsTotal = cart.reduce((s, i) => s + i.price, 0);
+                if (finalTotalEl) finalTotalEl.textContent = (itemsTotal + price) + ' ل.س';
+
+                showSuccess('تم حساب المسافة من ' + matchedArea + ': ' + distance.toFixed(1) + ' كم');
+            } else {
+                // Default if area not found
+                if (distValue) distValue.textContent = '5+';
+                if (distPrice) distPrice.textContent = 'سعر التوصيل: ' + settings.far + ' ل.س';
+                if (display) display.style.display = 'block';
+
+                if (deliveryPriceEl) deliveryPriceEl.textContent = settings.far + ' ل.س';
+                const itemsTotal = cart.reduce((s, i) => s + i.price, 0);
+                if (finalTotalEl) finalTotalEl.textContent = (itemsTotal + settings.far) + ' ل.س';
+            }
+        }
+
+        // ===== CATEGORIES - ALWAYS SHOW ALL PRODUCTS =====
+        function loadCategories() {
+            const grid = document.getElementById('catGrid');
+            grid.innerHTML = categories.map((cat, index) => `
+                <div class="cat-card ${cat.id === 'all' ? 'active' : ''} reveal-scale ${index > 0 ? 'delay-' + index : ''}" onclick="playSound('click'); filterCat('${cat.id}')">
+                    <i class="fas ${cat.icon}"></i>
+                    <h3>${cat.name}</h3>
+                </div>
+            `).join('');
+
+            const catSelect = document.getElementById('newCat');
+            if (catSelect) {
+                catSelect.innerHTML = categories.filter(c => c.id !== 'all').map(c => 
+                    `<option value="${c.id}">${c.name}</option>`
+                ).join('');
+            }
+        }
+
+        // FIXED: Always show all products, just highlight the selected category
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            // Always show ALL products regardless of category
+            const filtered = products;
+
+            grid.innerHTML = filtered.map((p, index) => `
+                <div class="product-card stagger-item" style="animation-delay: ${index * 0.1}s" data-category="${p.category}">
+                    <div class="img-wrap" onclick="playSound('click'); openModal(${p.id})">
+                        <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+                        <div class="overlay"><span><i class="fas fa-eye"></i> عرض التفاصيل</span></div>
+                    </div>
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <div class="price">${p.price} ل.س</div>
+                        <div class="product-colors">${p.colors.map(c => `<span style="background:${c};" onclick="event.stopPropagation()"></span>`).join('')}</div>
+                        <div class="product-actions">
+                            <button class="btn-add" onclick="event.stopPropagation(); playSound('add'); quickAdd(${p.id}); createRipple(event)"><i class="fas fa-cart-plus"></i> أضف</button>
+                            <button class="btn-heart" onclick="event.stopPropagation(); playSound('click'); toggleWishlist(${p.id}, event)"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCat(cat) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+            event.target.closest('.cat-card').classList.add('active');
+
+            // Show only products from selected category, hide others completely
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                    card.style.transform = 'scale(1)';
+                    card.style.pointerEvents = 'auto';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            showSuccess(cat === 'all' ? 'عرض جميع المنتجات' : 'عرض: ' + categories.find(c => c.id === cat)?.name);
+        }
+
+        function createRipple(e) {
+            const btn = e.target.closest('.btn-add');
+            const circle = document.createElement('span');
+            const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+            const radius = diameter / 2;
+            circle.style.width = circle.style.height = diameter + 'px';
+            circle.style.left = (e.clientX - btn.getBoundingClientRect().left - radius) + 'px';
+            circle.style.top = (e.clientY - btn.getBoundingClientRect().top - radius) + 'px';
+            circle.classList.add('ripple');
+            const existing = btn.getElementsByClassName('ripple')[0];
+            if (existing) existing.remove();
+            btn.appendChild(circle);
+        }
+
+        function openModal(id) {
+            selectedProduct = products.find(p => p.id === id);
+            if (!selectedProduct) return;
+            selectedColor = selectedProduct.colors[0];
+            selectedSize = 'XL';
+            document.getElementById('modalImg').src = selectedProduct.image;
+            document.getElementById('modalTitle').textContent = selectedProduct.name;
+            document.getElementById('modalPrice').textContent = selectedProduct.price + ' ل.س';
+            document.getElementById('modalDesc').textContent = selectedProduct.desc;
+            document.getElementById('modalColors').innerHTML = selectedProduct.colors.map((c, i) => 
+                `<button class="${i === 0 ? 'active' : ''}" style="background:${c};" onclick="playSound('click'); selColor(this, '${c}')"></button>`
+            ).join('');
+            document.querySelectorAll('.size-btns button').forEach((b, i) => b.classList.toggle('active', i === 0));
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeModal() { document.getElementById('productModal').classList.remove('active'); }
+        function selectSize(btn, size) { 
+            document.querySelectorAll('.size-btns button').forEach(b => b.classList.remove('active')); 
+            btn.classList.add('active'); 
+            selectedSize = size; 
+        }
+        function selColor(btn, color) { 
+            document.querySelectorAll('.color-btns button').forEach(b => b.classList.remove('active')); 
+            btn.classList.add('active'); 
+            selectedColor = color; 
+        }
+
+        function addModalCart() {
+            if (!selectedProduct) return;
+            cart.push({ ...selectedProduct, size: selectedSize, color: selectedColor });
+            updateCart(); 
+            closeModal(); 
+            showSuccess('تمت الإضافة إلى السلة!');
+            playSound('success');
+            pulseCart();
+        }
+
+        function quickAdd(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            cart.push({ ...p, size: 'XL', color: p.colors[0] });
+            updateCart(); 
+            showSuccess('تمت الإضافة!');
+            playSound('add');
+            pulseCart();
+        }
+
+        function pulseCart() {
+            const count = document.getElementById('cartCount');
+            count.classList.add('pulse');
+            setTimeout(() => count.classList.remove('pulse'), 500);
+        }
+
+        function updateCart() {
+            document.getElementById('cartCount').textContent = cart.length;
+            const items = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                items.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);"><i class="fas fa-shopping-cart" style="font-size:3rem;display:block;margin-bottom:15px;animation:float 2s infinite;"></i>السلة فارغة</div>';
+                document.getElementById('cartTotal').textContent = '0';
+                return;
+            }
+            items.innerHTML = cart.map((item, i) => `
+                <div class="cart-item" style="animation-delay: ${i * 0.1}s">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'">
+                    <div style="flex:1;">
+                        <div style="font-weight:700;">${item.name}</div>
+                        <div style="color:var(--text-muted);font-size:0.85rem;">المقاس: ${item.size}</div>
+                        <div style="color:var(--primary);font-weight:700;">${item.price} ل.س</div>
+                    </div>
+                    <button onclick="playSound('delete'); remCart(${i})" style="background:none;border:none;color:var(--text-muted);cursor:pointer;transition:all 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join('');
+            document.getElementById('cartTotal').textContent = cart.reduce((s, i) => s + i.price, 0);
+        }
+
+        function remCart(i) { 
+            cart.splice(i, 1); 
+            updateCart(); 
+        }
+
+        function toggleCart() { 
+            document.getElementById('cartSidebar').classList.toggle('active'); 
+        }
+
+        function openCheckout() {
+            if (cart.length === 0) { 
+                showSuccess('السلة فارغة!'); 
+                playSound('error');
+                return; 
+            }
+            toggleCart();
+            const total = cart.reduce((s, i) => s + i.price, 0);
+            document.getElementById('orderSummary').innerHTML = 
+                '<h3 style="color:var(--primary);margin-bottom:15px;">ملخص الطلب</h3>' +
+                cart.map((item, i) => `<div style="display:flex;justify-content:space-between;margin-bottom:8px;animation:fadeInUp 0.3s ease ${i * 0.1}s forwards;opacity:0;"><span>${item.name} (${item.size})</span><span>${item.price} ل.س</span></div>`).join('') +
+                `<div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;font-weight:700;"><span>المجموع:</span><span>${total} ل.س</span></div>`;
+            calcDelivery();
+            document.getElementById('checkoutForm').classList.add('active');
+        }
+
+        function closeCheckout() { document.getElementById('checkoutForm').classList.remove('active'); }
+
+        function selectPayment(el, method) {
+            selectedPayment = method;
+            document.querySelectorAll('.payment-method').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function calcDelivery() {
+            const d = parseFloat(document.getElementById('custDistance')?.value) || 0;
+            const price = d <= 5 ? settings.near : settings.far;
+            document.getElementById('deliveryPrice').textContent = price + ' ل.س';
+            document.getElementById('finalTotal').textContent = (cart.reduce((s, i) => s + i.price, 0) + price) + ' ل.س';
+        }
+
+        function openInstagram() {
+            const url = 'https://www.instagram.com/' + settings.insta;
+            window.open(url, '_blank');
+        }
+
+        function openWhatsApp() {
+            window.open('https://wa.me/963' + settings.phone.replace(/^0/, ''), '_blank');
+        }
+
+        function submitOrder() {
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const address = document.getElementById('custAddress').value;
+            const city = document.getElementById('custCity').value;
+
+            if (!name || !phone || !address || !city) {
+                showSuccess('يرجى ملء جميع الحقول!');
+                playSound('error');
+                return;
+            }
+
+            const itemsTotal = cart.reduce((s, i) => s + i.price, 0);
+            const distDisplay = document.getElementById('distValue');
+            const distance = distDisplay && distDisplay.textContent !== '--' ? parseFloat(distDisplay.textContent) : 5;
+            const delivery = distance <= 5 ? settings.near : settings.far;
+            const final = itemsTotal + delivery;
+
+            const order = {
+                id: Date.now(),
+                name, phone, address, city, distance,
+                items: cart.map(i => ({ name: i.name, size: i.size, price: i.price })),
+                itemsTotal, delivery, final,
+                date: new Date().toLocaleString('ar-SY')
+            };
+            orders.push(order);
+            localStorage.setItem('ty_orders', JSON.stringify(orders));
+
+            let msg = '*طلب جديد من TY.STYLE*\n\n';
+            msg += '*العميل:* ' + name + '\n';
+            msg += '*الهاتف:* ' + phone + '\n';
+            msg += '*المنطقة:* ' + city + '\n';
+            msg += '*العنوان:* ' + address + '\n';
+            msg += '*المسافة:* ' + distance + ' كم\n';
+            msg += '*طريقة الدفع:* ' + (selectedPayment === 'cash' ? 'نقدي' : 'شام كاش') + '\n\n';
+            msg += '*المنتجات:*\n';
+            cart.forEach((item, i) => {
+                msg += (i+1) + '. ' + item.name + '\n';
+                msg += '   مقاس: ' + item.size + ' | لون: ' + item.color + '\n';
+                msg += '   سعر: ' + item.price + ' ل.س\n\n';
+            });
+            msg += '*المجموع:* ' + itemsTotal + ' ل.س\n';
+            msg += '*التوصيل:* ' + delivery + ' ل.س\n';
+            msg += '*الإجمالي:* ' + final + ' ل.س\n\n';
+            msg += '*موقع المتجر:* ' + settings.address;
+
+            const waUrl = 'https://wa.me/963' + settings.phone.replace(/^0/, '') + '?text=' + encodeURIComponent(msg);
+            window.open(waUrl, '_blank');
+            closeCheckout();
+            cart = [];
+            updateCart();
+            showSuccess('تم إرسال الطلب!');
+            playSound('success');
+        }
+
+        function showSuccess(msg) {
+            const el = document.getElementById('successMsg');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 3000);
+        }
+
+        // ===== WISHLIST =====
+        function toggleWishlist(productId, event) {
+            if (event) event.stopPropagation();
+
+            const index = wishlist.indexOf(productId);
+            const btn = event?.target.closest('.btn-heart');
+
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                if (btn) btn.classList.remove('active');
+                showSuccess('تم إزالة من المفضلة');
+            } else {
+                wishlist.push(productId);
+                if (btn) btn.classList.add('active');
+                showSuccess('تم إضافة للمفضلة!');
+                playSound('add');
+            }
+
+            localStorage.setItem('ty_wishlist', JSON.stringify(wishlist));
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+        }
+
+        function showWishlist() {
+            if (wishlist.length === 0) {
+                showSuccess('المفضلة فارغة');
+                return;
+            }
+            // Highlight wishlist products
+            document.querySelectorAll('.product-card').forEach(card => {
+                const id = parseInt(card.querySelector('.btn-heart')?.getAttribute('onclick')?.match(/\d+/)?.[0]);
+                if (id && wishlist.includes(id)) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'scale(1)';
+                    card.style.pointerEvents = 'auto';
+                } else {
+                    card.style.opacity = '0.3';
+                    card.style.transform = 'scale(0.95)';
+                    card.style.pointerEvents = 'none';
+                }
+            });
+            showSuccess('عرض المفضلة فقط');
+        }
+
+        // ===== ADMIN =====
+        function openAdmin() { document.getElementById('adminPanel').classList.add('active'); }
+        function closeAdmin() { 
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('adminControls').style.display = 'none';
+        }
+        function checkPass() {
+            if (document.getElementById('adminPass').value === ADMIN_PASS) {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('adminControls').style.display = 'block';
+                showSuccess('تم الدخول!');
+                playSound('success');
+            } else {
+                showSuccess('كلمة السر خاطئة!');
+                playSound('error');
+            }
+        }
+        function switchAdminTab(tab, btn) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            const section = document.getElementById('tab-' + tab);
+            if (section) section.classList.add('active');
+            if (tab === 'products') loadAdminProducts();
+            if (tab === 'orders') loadOrders();
+            if (tab === 'stats') loadStats();
+        }
+
+        function addProduct() {
+            const name = document.getElementById('newName').value;
+            const price = parseInt(document.getElementById('newPrice').value);
+            const image = document.getElementById('newImage').value;
+            const colors = document.getElementById('newColors').value.split(',');
+            const cat = document.getElementById('newCat').value;
+            const desc = document.getElementById('newDesc').value;
+            if (!name || !price || !image) { 
+                showSuccess('يرجى ملء الحقول المطلوبة'); 
+                playSound('error');
+                return; 
+            }
+            products.push({ id: Date.now(), name, price, image, colors, category: cat, desc });
+            localStorage.setItem('ty_products', JSON.stringify(products));
+            loadProducts();
+            loadAdminProducts();
+            showSuccess('تم إضافة المنتج!');
+            playSound('success');
+            ['newName','newPrice','newImage','newColors','newDesc'].forEach(id => document.getElementById(id).value = '');
+        }
+        function loadAdminProducts() {
+            document.getElementById('adminProductList').innerHTML = products.map(p => `
+                <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg);border-radius:10px;margin-bottom:10px;transition:all 0.3s;" onmouseover="this.style.transform='translateX(-5px)'" onmouseout="this.style.transform='translateX(0)'">
+                    <img src="${p.image}" style="width:50px;height:50px;object-fit:cover;border-radius:8px;" onerror="this.style.display='none'">
+                    <div style="flex:1;">${p.name} - ${p.price} ل.س</div>
+                    <button onclick="playSound('delete'); delProduct(${p.id})" style="background:none;border:none;color:var(--primary);cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+        function delProduct(id) {
+            const i = products.findIndex(p => p.id === id);
+            if (i > -1) { 
+                products.splice(i, 1); 
+                localStorage.setItem('ty_products', JSON.stringify(products));
+                loadProducts(); 
+                loadAdminProducts(); 
+                showSuccess('تم الحذف!'); 
+            }
+        }
+        function loadOrders() {
+            const list = document.getElementById('ordersList');
+            if (orders.length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:var(--text-muted);">لا يوجد طلبات</p>';
+                return;
+            }
+            list.innerHTML = orders.slice().reverse().map((o, i) => `
+                <div class="order-item" style="animation-delay: ${i * 0.1}s">
+                    <h4>طلب #${o.id} - ${o.date}</h4>
+                    <p><strong>العميل:</strong> ${o.name} | <strong>الهاتف:</strong> ${o.phone}</p>
+                    <p><strong>العنوان:</strong> ${o.address}, ${o.city}</p>
+                    <p><strong>المنتجات:</strong> ${o.items.map(i => i.name + ' (' + i.size + ')').join(', ')}</p>
+                    <div class="order-total">الإجمالي: ${o.final} ل.س</div>
+                </div>
+            `).join('');
+        }
+        function loadStats() {
+            document.getElementById('statOrders').textContent = orders.length;
+            document.getElementById('statRevenue').textContent = orders.reduce((s, o) => s + o.final, 0);
+            document.getElementById('statProducts').textContent = products.length;
+            document.getElementById('statCart').textContent = cart.length;
+        }
+        function saveSettings() {
+            settings.phone = document.getElementById('setPhone').value;
+            settings.address = document.getElementById('setAddress').value;
+            settings.near = parseInt(document.getElementById('setNear').value);
+            settings.far = parseInt(document.getElementById('setFar').value);
+            settings.insta = document.getElementById('setInsta').value;
+            localStorage.setItem('ty_settings', JSON.stringify(settings));
+            showSuccess('تم حفظ الإعدادات!');
+            playSound('success');
+        }
+        function loadSettings() {
+            const saved = localStorage.getItem('ty_settings');
+            if (saved) {
+                settings = JSON.parse(saved);
+                document.getElementById('setPhone').value = settings.phone;
+                document.getElementById('setAddress').value = settings.address;
+                document.getElementById('setNear').value = settings.near;
+                document.getElementById('setFar').value = settings.far;
+                document.getElementById('setInsta').value = settings.insta || 'ty_style1';
+            }
+            const savedTheme = localStorage.getItem('ty_theme');
+            if (savedTheme) {
+                selectedTheme = savedTheme;
+                applyTheme(false);
+            }
+        }
+
+        function selectTheme(theme) {
+            selectedTheme = theme;
+            document.querySelectorAll('.theme-option').forEach(t => t.classList.remove('active'));
+            document.getElementById('theme' + theme.charAt(0).toUpperCase() + theme.slice(1)).classList.add('active');
+        }
+
+        function applyTheme(save = true) {
+            const root = document.documentElement;
+            const body = document.body;
+            if (selectedTheme === 'purple') {
+                root.style.setProperty('--primary', '#F2EEBF');
+                root.style.setProperty('--primary-light', '#fff8dc');
+                root.style.setProperty('--primary-dark', '#d4cfa8');
+                root.style.setProperty('--bg', '#320C35');
+                root.style.setProperty('--card', '#4a1548');
+                root.style.setProperty('--text', '#F2EEBF');
+                root.style.setProperty('--text-muted', '#b8b49a');
+                root.style.setProperty('--border', '#5a1a5c');
+                body.classList.add('theme-purple');
+                body.classList.remove('theme-blue');
+            } else if (selectedTheme === 'blue') {
+                root.style.setProperty('--primary', '#0E79B2');
+                root.style.setProperty('--primary-light', '#4da6d9');
+                root.style.setProperty('--primary-dark', '#0a5a82');
+                root.style.setProperty('--bg', '#191923');
+                root.style.setProperty('--card', '#252536');
+                root.style.setProperty('--text', '#FBFEF9');
+                root.style.setProperty('--text-muted', '#8a8a9a');
+                root.style.setProperty('--border', '#33334a');
+                body.classList.add('theme-blue');
+                body.classList.remove('theme-purple');
+            }
+            if (save) {
+                localStorage.setItem('ty_theme', selectedTheme);
+                showSuccess('تم تطبيق اللون!');
+                playSound('success');
+            }
+        }
+
+        // ===== EXPORT / IMPORT =====
+        function exportData() {
+            const data = {
+                products: products,
+                categories: categories,
+                settings: settings,
+                orders: orders,
+                theme: selectedTheme,
+                exportDate: new Date().toISOString(),
+                version: '1.0'
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'TY_STYLE_Data_' + new Date().toISOString().slice(0,10) + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showSuccess('تم حفظ التعديلات!');
+            playSound('success');
+        }
+
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+
+        function handleImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.products) { products = data.products; localStorage.setItem('ty_products', JSON.stringify(products)); }
+                    if (data.categories) { categories = data.categories; localStorage.setItem('ty_categories', JSON.stringify(categories)); }
+                    if (data.settings) { settings = data.settings; localStorage.setItem('ty_settings', JSON.stringify(settings)); }
+                    if (data.orders) { orders = data.orders; localStorage.setItem('ty_orders', JSON.stringify(orders)); }
+                    if (data.theme) { selectedTheme = data.theme; localStorage.setItem('ty_theme', selectedTheme); applyTheme(false); }
+                    loadCategories();
+                    loadProducts();
+                    loadSettings();
+                    showSuccess('تم استيراد التعديلات!');
+                    playSound('success');
+                    event.target.value = '';
+                } catch (err) {
+                    showSuccess('خطأ في الملف!');
+                    playSound('error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ===== SHARE LINK =====
+        const JSON_API = 'https://json.extendsclass.com/api/json-storage';
+        async function createShareLink() {
+            const data = { p: products, c: categories, s: settings, t: selectedTheme, ts: Date.now() };
+            try {
+                const response = await fetch(JSON_API, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                const storeId = result.id;
+                const baseUrl = window.location.href.split('#')[0].split('?')[0];
+                const shareUrl = baseUrl + '#x=' + storeId;
+                document.getElementById('shareLinkUrl').value = shareUrl;
+                document.getElementById('shareLinkBox').style.display = 'block';
+                showSuccess('تم إنشاء رابط قصير! 🔗 (' + storeId + ')');
+                playSound('success');
+            } catch (err) {
+                createShareLinkFallback();
+            }
+        }
+        function copyShareLink() {
+            const input = document.getElementById('shareLinkUrl');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(input.value).then(() => {
+                showSuccess('تم نسخ الرابط!');
+                playSound('success');
+            });
+        }
+        async function loadFromShareLink() {
+            const hash = window.location.hash;
+            if (hash.includes('x=')) {
+                const storeId = hash.split('x=')[1];
+                try {
+                    const response = await fetch(JSON_API + '/' + storeId);
+                    const data = await response.json();
+                    restoreData(data);
+                    showSuccess('تم تحميل التعديلات!');
+                    playSound('success');
+                    history.replaceState(null, null, window.location.pathname + window.location.search);
+                    return;
+                } catch (err) {
+                    showSuccess('خطأ في تحميل الرابط!');
+                    playSound('error');
+                    return;
+                }
+            }
+        }
+        function restoreData(data) {
+            if (data.p) { products = data.p; localStorage.setItem('ty_products', JSON.stringify(products)); }
+            if (data.c) { categories = data.c; localStorage.setItem('ty_categories', JSON.stringify(categories)); }
+            if (data.s) { settings = data.s; localStorage.setItem('ty_settings', JSON.stringify(settings)); }
+            if (data.t) { selectedTheme = data.t; localStorage.setItem('ty_theme', selectedTheme); applyTheme(false); }
+            loadCategories();
+            loadProducts();
+            loadSettings();
+        }
+        function createShareLinkFallback() {
+            const data = { p: products, c: categories, s: settings, t: selectedTheme, ts: Date.now() };
+            const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(data));
+            const shareUrl = window.location.href.split('#')[0].split('?')[0] + '#d=' + compressed;
+            document.getElementById('shareLinkUrl').value = shareUrl;
+            document.getElementById('shareLinkBox').style.display = 'block';
+            showSuccess('تم إنشاء رابط (طويل - offline mode)');
+            playSound('success');
+        }
+
+        // ===== SEARCH =====
+        function initSearch() {
+            const searchInput = document.getElementById('searchInput');
+            if (!searchInput) return;
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                const results = document.getElementById('searchResults');
+                if (query.length < 2) { results.classList.remove('active'); return; }
+                const filtered = products.filter(p => p.name.toLowerCase().includes(query));
+                if (filtered.length === 0) {
+                    results.innerHTML = '<div class="search-no-results">لا توجد نتائج</div>';
+                } else {
+                    results.innerHTML = filtered.map(p => `
+                        <div class="search-result-item" onclick="openModal(${p.id}); document.getElementById('searchResults').classList.remove('active');">
+                            <div class="result-icon"><i class="fas fa-tshirt"></i></div>
+                            <div class="result-info">
+                                <div class="result-name">${p.name}</div>
+                                <div class="result-price">${p.price} ل.س</div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                results.classList.add('active');
+            });
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.search-box')) {
+                    document.getElementById('searchResults')?.classList.remove('active');
+                }
+            });
+        }
+
+        // ===== BACK TO TOP =====
+        function initBackToTop() {
+            const btn = document.getElementById('backToTop');
+            if (!btn) return;
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) btn.classList.add('visible');
+                else btn.classList.remove('visible');
+            });
+        }
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAllFromStorage();
+            loadFromShareLink();
+            loadCategories();
+            loadProducts();
+            loadSettings();
+            initWheel();
+            initSearch();
+            initBackToTop();
+            typeEffect();
+
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+
+            // Scroll reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-flip').forEach(el => observer.observe(el));
+        });
+
+        document.addEventListener('keydown', (e) => { 
+            if (e.key === 'Escape') { 
+                playSound('close');
+                closeModal(); 
+                closeCheckout(); 
+                closeAdmin(); 
+            } 
+        });
+
+        function loadAllFromStorage() {
+            const savedProducts = localStorage.getItem('ty_products');
+            if (savedProducts) { try { products = JSON.parse(savedProducts); } catch(e) {} }
+            const savedCategories = localStorage.getItem('ty_categories');
+            if (savedCategories) { try { categories = JSON.parse(savedCategories); } catch(e) {} }
+            const savedOrders = localStorage.getItem('ty_orders');
+            if (savedOrders) { try { orders = JSON.parse(savedOrders); } catch(e) {} }
+        }
+
+        // ===== TOAST SYSTEM =====
+        function showToast(title, message, type = 'success', duration = 3000) {
+            const container = document.getElementById('toastContainer') || createToastContainer();
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: 'fa-check-circle', error: 'fa-times-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
+            toast.innerHTML = `
+                <div class="toast-icon"><i class="fas ${icons[type]}"></i></div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+                <div class="toast-progress"></div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('hiding');
+                setTimeout(() => toast.remove(), 400);
+            }, duration);
+        }
+        function createToastContainer() {
+            const container = document.createElement('div');
+            container.id = 'toastContainer';
+            container.className = 'toast-container';
+            document.body.appendChild(container);
+            return container;
+        }
+
+        // ===== USER SYSTEM =====
+        function toggleUserMenu() {
+            if (currentUser) {
+                showSuccess('مرحباً ' + currentUser.name);
+            } else {
+                showSuccess('سجل دخول للوصول للمفضلة');
+            }
+        }
+    </script>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+</body>
+</html>
